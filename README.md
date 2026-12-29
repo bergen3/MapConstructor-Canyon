@@ -1,12 +1,11 @@
 # MapConstructor-Canyon
 Maniaplanet Canyon Track Generator
 
-//  CANYON TRACK GENERATOR                //
-//  Based on Map Constructor by domino54  //
-//  (2015-07-12)                          //
-//	New version by Bergen3 using Claude	  //
-//	(2026-12-28)	  //
-// -------------------------------------- //
+CANYON TRACK GENERATOR
+Based on Map Constructor by domino54 (2015-07-12)
+
+New version by Bergen3 using Claude	(2026-12-28)
+
 
 Put the script file (MapConstructor Canyon.Script.txt) into this folder:
 
