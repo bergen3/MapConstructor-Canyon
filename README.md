@@ -37,7 +37,7 @@ All options are described in [MapConstructor Canyon Notes.md](MapConstructor%20C
 
 ## Problems
 
-- **An old version starts:** restart Maniaplanet after you replace the file. The log shows the version, for example `MapConstructor Canyon v60 starts`.
+- **An old version starts:** restart Maniaplanet after you replace the file. The log shows the version, for example `MapConstructor Canyon v66 starts`.
 - **Something else is wrong:** open an issue, with the version, the preset you used and a screenshot of the track or the log.
 
 Comments, issues and ideas for changes are welcome.
