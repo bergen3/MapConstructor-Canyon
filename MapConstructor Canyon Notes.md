@@ -1,12 +1,12 @@
 # MapConstructor Canyon Notes
 
-**Version 60**
+**Version 66**
 
-For the random track generator for Maniaplanet Canyon. Last updated 2026-12-29.
+For the random track generator for Maniaplanet Canyon. Last updated 2026-12-30.
 
-**Script:** `MapConstructor Canyon.Script.txt`, version 60. Called `MapConstructor_FreeRoam.Script.txt` up to version 36.
+**Script:** `MapConstructor Canyon.Script.txt`, version 66. Called `MapConstructor_FreeRoam.Script.txt` up to version 36.
 **Credits:** new version by Bergen3 using Claude (28 December 2026), based on Map Constructor by domino54 (2015-07-12).
-**Saved in the project:** the script there is version 56, the last one confirmed in the game. Version 60 is saved there when it is confirmed too.
+**Saved in the project:** the script there is version 56, the last one confirmed in the game. Version 66 is saved there when it is confirmed too.
 **Older script:** `claude/MapConstructor_RaceFix.Script.txt` only drives in one direction. Not needed anymore.
 
 Most of this was read from the game itself with small report plugins, or seen in test tracks. Where something is not confirmed, it says so.
@@ -32,8 +32,25 @@ The script starts with these lines. Keep them in new versions:
 | 57 | Arena: long slopes, wide platforms, steps to the side, gaps beside wall rides | Built, but the walls stood the wrong way round |
 | 58, 59 | Arena: banked bends, left and right, with different lengths | Seen in screenshots |
 | 60 | Wall rides face the road, plain top, walls and gaps of different lengths | Not tested yet |
+| 61 | More variety with other presets. Taken back on request; version 62 starts from version 60 | Not used |
+| 62 | Water, RoadRace bridges, sequoias, Arena ramps, lights, trenches, half blocks and loop walls | Not tested yet |
+| 63 | Cliff12Road, and loop walls that curl over at the top | Cliff12Road worked in CliffTest |
+| 64 | The window stays open after Generate only and New scenery. Openings beside wall rides are 1 to 3 blocks, and 1 to 4 beside the new loop walls | Not tested yet |
+| 65 | Openings beside loop walls are 1 to 3 blocks too | Not tested yet |
+| 66 | Cliff road is an option on the Blocks tab, on by default | Not tested yet |
 
-## What the generator does (v60)
+### Versions 62 and 63 in short
+
+- **Cliff12Road (v63):** from RoadMain down to a ledge along the wall of a deep canyon, 2 to 6 blocks along it with bends and a checkpoint when due, sometimes also along the lower ledge, and up again. In about 45 % of tracks of 40 blocks, less often with many other options on. At most 1 for every 50 blocks. An option on the Blocks tab since v66. Needs RoadMain, and no longer Terrain. Settings: `C_CliffRoadChance`, `C_CliffRoadPer`, `C_CliffLowChance`.
+
+- **Lakes:** about one in four hills or cliffs is now a lake: `WaterHill` (1 level deep) or `WaterCliff12` (a canyon, 13 levels deep). They come next to the road, or under road that is at least one level up.
+- **Crossings:** RoadRace goes over a deep canyon, or over a hill or cliff at the same height as the road. A `RoadRaceBridge` block stands on the edge at both ends. In about 45 % of tracks of 40 blocks and 60 % of tracks of 60 blocks, in the simulation. At most 3 on a track.
+- **Sequoias:** in the scenery, most of all in the Forest theme.
+- **Arena road:** longer straight platforms, and sometimes a ramp with at least 3 flat blocks to land on (in about 12 % of tracks of 40 blocks). Few ramps when Wall rides is on, because the walls take the long straights.
+- **Second row beside the Arena road:** lights with slanted ends, half blocks, a trench, a wide trench, a ramp, or loop walls.
+- **No options of their own:** lakes and crossings follow Terrain (crossings also RoadRace), the rest follows Arena. The chances are numbers at the top of the script: `C_LakeChance`, `C_CrossingChance`, `C_BridgeChance`, `C_MaxBridges`, `C_RampChance`, `C_StyleChance`.
+
+## What the generator does (v60, and the list above)
 
 The menu has seven presets, and Advanced mode has three tabs: Track, Blocks and Scenery (v51). A preset first sets everything to Standard, then changes this:
 
@@ -78,7 +95,7 @@ Settings in Advanced mode, with the Standard values. These defaults are the ones
 | On by default | Off by default |
 |---|---|
 | RoadMain, RoadRace, RoadRaceTilt | Caves, Wide caves |
-| Arena, RoadHill2, Terrain | Arena border, Wall rides |
+| Arena, RoadHill2, Cliff road, Terrain | Arena border, Wall rides |
 | Pipelines, Screens | Tubes, Race slopes |
 | More turns, Yellow boost | Max turns, Red boosts, Up/down (40+), Popup |
 
@@ -88,6 +105,7 @@ Some options need another one, and ticking them ticks both:
 - Arena border and Wall rides need Arena.
 - Wide caves need Caves.
 - RoadHill2 needs Terrain.
+- Cliff road needs RoadMain.
 - Max turns needs More turns.
 
 The multilap option was removed in v42. Every track runs from a start to a finish.
@@ -135,7 +153,8 @@ From screenshots by Bergen3 (29 December 2026). An Arena section is up to 13 blo
 | Step to the side | The platform goes on one row to the left or right. The inner corners are mostly filled | v57 |
 | Wide part | A second row of the same blocks beside straights and slopes, up to 6 blocks long | v57 |
 | Wall ride | Only with Wall rides on. Beside straight platform, 2 to 8 blocks long | v38, turned in v60 |
-| Gap beside a wall ride | Only with Wall rides on, at most 2 on a track. 2 to 5 platform blocks are left out, so you must drive on the wall. The wall starts 1 or 2 blocks before the gap and ends 1 or 2 after it. In the gap it stands free | v57, lengths in v60 |
+| Gap beside a wall ride | Only with Wall rides on, at most 2 on a track. 1 to 3 platform blocks are left out, so you must drive on the wall. The wall starts 1 or 2 blocks before the gap and ends 1 or 2 after it. In the gap it stands free | v57, lengths in v64 |
+| Gap beside a loop wall | The same, with a row of `ArenaWallRideLoopStart`. 1 to 3 blocks left out. About half of the gaps | v64, lengths in v65 |
 | Banked bend | Out of a tunnel, onto a bank, and into a tunnel again. Left or right, with 0 to 3 straight blocks before the turn and 0 to 3 after it. Up to 3 extra tunnel blocks before and after | v58, lengths in v59 |
 | U-turn | A banked bend with two corners | v58 |
 | S-bend | Two banked bends directly after each other, in opposite directions | v59 |
@@ -145,12 +164,12 @@ From screenshots by Bergen3 (29 December 2026). An Arena section is up to 13 blo
 - **Checkpoints:** there are none on a bank or beside a gap. The next one may come up to 4 blocks later than the menu says.
 - **RoadRace share:** more Arena means a bit less RoadRace. Standard tracks of 40 blocks have about 57 % RoadRace with transitions, it was 64 % in v56.
 
-How often, in simulated tracks:
+How often, in simulated tracks (v60; since v62 there are fewer long slopes and more long straights):
 
 | | Standard, 40 blocks | Arena preset, 50 blocks |
 |---|---|---|
 | Tracks with a banked bend | 37 % | 67 % |
-| Tracks with a gap beside a wall | None, Wall rides is off | 64 % |
+| Tracks with a gap beside a wall | None, Wall rides is off | About 80 % (v64) |
 | Long slopes on a track | 0.2 | 0.6 |
 | Steps to the side on a track | 0.4 | 1.7 |
 
@@ -161,9 +180,11 @@ Settings at the top of the script:
 | Arena in general | `C_ArenaChance`, `C_MaxArenaSections`, `C_ArenaMaxLength` | 30 %, 3, 13 |
 | Slopes, steps, long straights | `C_ArenaSpecialChance` | 75 % |
 | Open platform first, not a tunnel | `C_PlatformChance` | 45 % |
-| Wide parts | `C_WideChance`, `C_WideArenaMax` | 50 %, 6 |
+| Wide parts | `C_WideChance`, `C_WideArenaMax`, `C_StyleChance` | 60 %, 6, 80 % |
+| Ramps in the road | `C_RampChance`, `C_MaxRamps`, `C_RampLanding` | 85 %, 2, 3 |
 | Wall rides | `C_WallRideChance`, `C_WallMaxLength` | 60 %, 8 |
-| Gaps | `C_WallGapChance`, `C_MaxWallGaps`, `C_WallGapMin`, `C_WallGapMax` | 80 %, 2, 2, 5 |
+| Gaps | `C_WallGapChance`, `C_MaxWallGaps`, `C_WallGapMin`, `C_WallGapMax` | 80 %, 2, 1, 3 |
+| Gaps beside loop walls | `C_LoopGapChance`, `C_LoopGapMin`, `C_LoopGapMax` | 50 %, 1, 3 |
 | More banked bends in Standard | `C_FirstBankChance`, `C_BankSectionChance` | 10 %, 40 % |
 | Banked bends in tunnels | `C_BankChance`, `C_MaxBanks` | 85 %, 4 |
 | Shape of the bends | `C_BankMaxStraight`, `C_BankUTurnChance`, `C_BankSChance`, `C_TunnelMaxLength` | 3, 35 %, 25 %, 3 |
@@ -235,9 +256,38 @@ Read with the TiltReport plugin and used in the generator since v28. Tracks with
 ## Terrain
 
 - `DirtHill2`, `DirtCliff4` and `DirtCliff8` raise the ground by 2, 4 and 8 levels. Place them with `PlaceTerrainBlocks_NoDestruction`, not `PlaceBlock`. Also in the game: `WaterHill`, `WaterCliff12`, `Dirt`.
+- `WaterHill` lowers the ground by 1 level and `WaterCliff12` by 13. Place them at ground level too. Two areas next to each other join.
 - An area slopes down on its own outer cells: in a 5x3 area only the inner cells reach full height.
 - DirtHill2 and DirtCliff4 go under road that is high enough. DirtCliff8 only goes under the road with Up and down on, where the road is 8 levels high or more (v44).
 - The generator keeps one cell around each hill free of lower road.
+
+### Bridges (read from the game with VarietyTest)
+
+- `RoadRaceBridge...` and `RoadMainBridge...` stand on the outer cells of an area, not on a corner. Away from a hill or canyon is side 0. Side 2 is over the water, or on top of the hill.
+- Block height: ground level for the dirt ones, 13 levels below it for `WaterCliff12`. The road is then at the height of the hill, or at ground level.
+- On side 0, `RoadRaceBridgeDirt...` has RoadRaceClipRight and `RoadRaceBridgeWaterCliff12` has RoadRaceClipLeft. The Mirror blocks have the other one.
+- Without an area under them they make a small hill or canyon of their own, like RoadHill2 does.
+
+### Cliff12Road (tested in the game with CliffTest)
+
+- All blocks go 13 levels below the ground. The game makes the canyon: the road itself and one row beside it, not longer than the road.
+- Down to the high ledge and up again: `Cliff12RoadHighToRoadMainA` and `..._mirror`. RoadMain at cell y 13.
+- High ledge to low ledge and back: `Cliff12RoadHighToMedSlope3A` and `..._Mirror`.
+- The canyon is on side 2 of the straight blocks. Around a point of land: `Cliff12RoadHighBase1`. In an inner corner: `Cliff12RoadHighCorner`.
+- The curves `GTCurve2...`, the corners of the low ledge and the checkpoints are used by their connections, but not seen in the game yet.
+- `RoadMainStart` was refused right next to a canyon that was there already.
+
+### Arena blocks seen in VarietyTest
+
+| Block | How it stands |
+|---|---|
+| `ArenaRamp` | Goes up from side 0 to side 2 |
+| `ArenaWallRideLoopStart` | A curved wall, two cells deep. You drive in from side 0 |
+| `ArenaWallRideLoopEnd` | Curls over towards side 0. Stands on top of the start, 6 levels higher and in the same direction (seen from the side, the height is not tried yet) |
+| `ArenaHallwayStraight` | An open trench from side 1 to side 3. Corner: side 2 to side 3 |
+| `ArenaSimpleDiag` | Half a block, on side 0 and 1 |
+| `ArenaSimpleHalfBase` | Half a block, on side 2 |
+| `Sequoias` | A group of tall, thin trees on one cell |
 
 ## RoadHill2 (road along the side of a hill)
 
@@ -291,6 +341,7 @@ Read with the DecoReport plugin, used since v33. The placing was accepted in the
 | `TRACK` | Summary of the finished track |
 | `TERRAIN` | How many hills and cliffs were placed, and problems with them. A few refused ones are normal and were accepted as they are. Since v35 their cells are free for scenery |
 | `THEME`, `NEW SCENERY` | The scenery theme, and that only the scenery is new |
+| `VARIETY` | Crossings with bridges, lakes and Arena ramps in the road |
 | `WALL GAPS` | Platform blocks left out beside walls, or filled again because a wall did not fit |
 | `SCENERY` | How many screens, pipelines and pipeline pieces were placed |
 | `SMOOTH` | How many straight stretches were joined well, and the ones that got other blocks |
@@ -302,17 +353,21 @@ Read with the DecoReport plugin, used since v33. The placing was accepted in the
 
 ## Not used yet
 
-- `Cliff12RoadHigh...` and `Cliff12RoadMed...`: road along water cliffs, with curves, turbos, checkpoints and loops.
+- `Cliff12Road...` loops, turbos, diagonals, rocks and `ToRoadAir`.
 - Cave slopes, loops and `RoadCaveEntryDirt...`: see RoadCave.
-- `RoadMainBridgeDirt...` and `RoadRaceBridgeDirt...`: road leaving a hill or cliff. They must stand on its edge, and the report does not show which side the hill is on.
+- `RoadMainBridge...`: like the RoadRace bridges, for ordinary road.
+- `ArenaHallwaySlopeStraight`, `ArenaSimpleHalfBaseCornerIn` and `CornerOut`.
 - Vertical tubes, tube loops and underground tubes.
 - Corners and curves of wall rides, and of the borders around platforms.
 
 ## Not checked in the game yet
 
+- If loop walls with a top join well, and the bends of Cliff12Road (v63)
+- Everything new in version 62: if the road stays whole over the lakes, if the bridges join on both sides, and if the ramps are safe at high speed
+
 These were only simulated, or placed on the map without a report on how they look:
 
-- If the turned wall rides and the gaps work, and if a gap of 5 blocks is too long (v60)
+- If the turned wall rides and if a gap of 3 blocks beside a wall ride or loop wall can be driven (v65)
 - How the banked bends and long Arena slopes drive (v57 to v59)
 - Tubes and Arena borders (v38)
 - Long race slopes and switches (v40)
@@ -324,6 +379,6 @@ These were only simulated, or placed on the map without a report on how they loo
 ## Practical
 
 - **The menu page must stay short.** In v51 it was 43,000 characters and the menu did not open, only the icon showed. v50 had 31,000. It is probably a limit in the game. Now it is about 30,000 or less, so use lists and loops for new options.
-- The game may keep running an old copy of a plugin. Restart Maniaplanet after replacing a file, and check the version line in the log: `MapConstructor Canyon v60 starts`.
-- The log cannot be copied. Report plugins (ArenaReport, BlockReport, HillRoadTest, TiltReport, DecoReport, TubeReport, SlopeReport, RoadGapTest) show their text in a box where Ctrl+A and Ctrl+C work.
+- The game may keep running an old copy of a plugin. Restart Maniaplanet after replacing a file, and check the version line in the log: `MapConstructor Canyon v66 starts`.
+- The log cannot be copied. Report plugins (ArenaReport, BlockReport, HillRoadTest, TiltReport, DecoReport, TubeReport, SlopeReport, RoadGapTest, VarietyReport, VarietyTest, CliffTest) show their text in a box where Ctrl+A and Ctrl+C work.
 - In BlockReport, change the words in `C_Words` to list other blocks.

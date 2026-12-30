@@ -27,6 +27,9 @@
 #Const C_MaxHillRoads		2	///< Most RoadHill2 sections on a track
 #Const C_HillRoadMinLength	4	///< A RoadHill2 section may end after this many blocks
 #Const C_HillRoadMaxLength	8	///< Most blocks in a RoadHill2 section
+#Const C_CliffRoadChance	80	///< Chance of a road along the wall of a deep canyon at each step near the ground, in percent. 0 for none
+#Const C_CliffRoadPer		50	///< At most one of these for every so many road blocks
+#Const C_CliffLowChance	45	///< Chance that such a road also goes down to the lower ledge, in percent
 #Const C_CaveChance		80	///< Chance of a cave at each step near the ground, in percent
 #Const C_CaveUnderChance	90	///< The same when other road is in the way, so the track dives under it
 #Const C_MaxCaves			2	///< Most caves on a track
@@ -75,7 +78,20 @@
 #Const C_BankSChance		25	///< Chance that a second bend follows directly, the other way, in percent
 #Const C_BankCpExtra		4	///< A checkpoint may come this many blocks later when there is a banked bend, because there is none on the bank
 #Const C_TunnelMaxLength	3	///< Most extra tunnel blocks before a banked bend, and the same after it
-#Const C_WideChance			50	///< Chance that a straight part of an Arena platform is two blocks wide, in percent
+#Const C_BridgeChance		85	///< Chance that a flat piece of RoadRace crosses a canyon with water, a hill or a cliff, with a bridge at both ends, in percent. 0 for none
+#Const C_CrossingChance	90	///< Chance that a RoadRace section gets a straight or curve made for such a crossing, in percent
+#Const C_CrossingMin		3	///< Fewest blocks in it, with its two bridges
+#Const C_CrossingMax		6	///< Most blocks in it
+#Const C_MaxBridges			3	///< Most of these crossings on a track
+#Const C_BridgeMaxSize		10	///< Longest side of such a canyon or hill, in cells
+#Const C_LakeChance			25	///< Chance that a hill or cliff becomes a lake, in percent. 0 for none
+#Const C_DeepLakeChance		50	///< Chance that a lake is a deep one, in percent
+#Const C_RampChance			85	///< Arena platforms: chance of a ramp in the road where there is room to land, in percent. 0 for none
+#Const C_MaxRamps			2	///< Most of these ramps on a track
+#Const C_RampLanding		3	///< Flat, straight platform blocks after a ramp
+#Const C_StyleChance		80	///< Chance that the second row of a wide platform gets lights, trenches, half blocks, a ramp or a loop wall, in percent
+#Const C_LoopTopChance		70	///< Chance that loop walls curl over at the top, in percent
+#Const C_WideChance			60	///< Chance that a straight part of an Arena platform is two blocks wide, in percent
 #Const C_WideArenaMax		6	///< Most blocks after each other that are two wide
 #Const C_WallGapChance		80	///< Chance of a gap in the platform beside a wall ride, where there is room for one, in percent. 0 for none
 #Const C_MaxWallGaps		2	///< Most of these gaps on a track
@@ -86,8 +102,11 @@
 #Const C_WallRideChance		60	///< Chance of a wall beside each straight part of an Arena platform, in percent
 #Const C_WallRideTurn		2	///< Turns the wall rides to face the road. Seen in the game: 0 is the wrong way
 #Const C_WallMaxLength		8	///< Most blocks in a wall ride without a gap in the platform. The fewest is 2
-#Const C_WallGapMin			2	///< Fewest platform blocks left out beside a wall ride
-#Const C_WallGapMax			5	///< Most platform blocks left out beside a wall ride
+#Const C_WallGapMin			1	///< Fewest platform blocks left out beside a wall ride
+#Const C_WallGapMax			3	///< Most platform blocks left out beside a wall ride
+#Const C_LoopGapChance		50	///< Chance that the wall beside a gap is the high, curved loop wall, in percent
+#Const C_LoopGapMin			1	///< Fewest platform blocks left out beside a loop wall
+#Const C_LoopGapMax			3	///< Most platform blocks left out beside a loop wall
 #Const C_WallCpExtra		4	///< A checkpoint may come this many blocks later when there is a long straight for a wall ride
 #Const C_MoreTurnsMain		60	///< More turns: this part of the straight steps on RoadMain is given a turn too, in percent
 #Const C_MoreTurnsStraight	4	///< More turns: after this many straight blocks a turn comes as soon as possible
@@ -203,14 +222,14 @@
 #Const C_ClipBankLeft		"ArenaBankFreeClipLeft"
 #Const C_ClipBankRight		"ArenaBankFreeClipRight"
 #Const C_ClipArena			"ArenaFreeClip"
-#Const C_ShapeCheckpoints ["ArenaTunnelCheckpoint", "ArenaCheckpointBase", "RoadHill2CheckpointLeft", "RoadHill2CheckpointRight", "RoadCaveCheckpoint", "RoadRaceTiltCheckpoint", "RoadRaceTiltCheckpointMirror", "RoadCaveDoubleCheckpoint", "TubeCheckpoint"]
+#Const C_ShapeCheckpoints ["ArenaTunnelCheckpoint", "ArenaCheckpointBase", "RoadHill2CheckpointLeft", "RoadHill2CheckpointRight", "RoadCaveCheckpoint", "RoadRaceTiltCheckpoint", "RoadRaceTiltCheckpointMirror", "RoadCaveDoubleCheckpoint", "TubeCheckpoint", "Cliff12RoadHighCheckpointLeft", "Cliff12RoadHighCheckpointRight", "Cliff12RoadMedCheckpointLeft", "Cliff12RoadMedCheckpointRight"]
 
 // The surface of a platform is one level above its block, so for these the height in the plan is misleading
-#Const C_ArenaRamps ["ArenaTransitionFromRoadMain2", "ArenaTunnelToArena"]	// Really go up or down
+#Const C_ArenaRamps ["ArenaTransitionFromRoadMain2", "ArenaTunnelToArena", "Cliff12RoadHighToMedSlope3A", "Cliff12RoadHighToMedSlope3A_Mirror"]	// Really go up or down
 #Const C_LevelBlocks ["ArenaTransitionToRoadMain", "RoadMain2ToHill2Corner", "RoadMain2ToHill2CornerMirror"]	// Are really level
 
 // Blocks where a RoadRace, Arena, RoadHill2 or RoadCave section begins and ends
-#Const C_SectionEnds ["RoadRaceToRoadMainA", "RoadRaceToRoadMainMirrorA", "ArenaTunnelBanktoRoad", "ArenaTransitionToRoadMain", "ArenaTransitionFromRoadMain2", "RoadMain2ToHill2Corner", "RoadMain2ToHill2CornerMirror", "RoadEntrySlopeStraight", "TubeToRoadMain"]
+#Const C_SectionEnds ["RoadRaceToRoadMainA", "RoadRaceToRoadMainMirrorA", "ArenaTunnelBanktoRoad", "ArenaTransitionToRoadMain", "ArenaTransitionFromRoadMain2", "RoadMain2ToHill2Corner", "RoadMain2ToHill2CornerMirror", "RoadEntrySlopeStraight", "TubeToRoadMain", "Cliff12RoadHighToRoadMainA", "Cliff12RoadHighToRoadMainA_mirror"]
 
 // RoadHill2: a road along the side of a hill. The game makes the hill by itself.
 // Driving from a Right to a Left end the hill is on the right, the other way round it is on the left
@@ -218,6 +237,11 @@
 #Const C_HillInMirror		"RoadMain2ToHill2CornerMirror"
 #Const C_ClipHillLeft		"RoadHill2ClipLeft"
 #Const C_ClipHillRight		"RoadHill2ClipRight"
+
+// Cliff12Road: a road on a ledge along the wall of a deep canyon. The game makes the canyon by itself, one row beside the road
+// The high ledge is 3 levels below the ground, the lower one 7
+#Const C_CliffEnds ["Cliff12RoadHighToRoadMainA", "Cliff12RoadHighToRoadMainA_mirror"]
+#Const C_CliffSlopes ["Cliff12RoadHighToMedSlope3A", "Cliff12RoadHighToMedSlope3A_Mirror"]
 
 // RoadCave: a road underground. Other road and hills can go over it
 #Const C_CaveEntry			"RoadEntrySlopeStraight"
@@ -236,6 +260,19 @@
 #Const C_TerrainCliff		"DirtCliff4"
 #Const C_TerrainHighCliff	"DirtCliff8"
 
+// Water: a lake 1 level deep, and a canyon 13 levels deep
+#Const C_Lake				"WaterHill"
+#Const C_DeepLake			"WaterCliff12"
+#Const C_DeepLakeDepth		13
+
+// RoadRace bridges stand on the edge of a canyon or hill. Side 0 is away from it, side 2 is over the water or on the hill.
+// By level of the road above the ground
+#Const C_BridgeTerrain		[0 => "WaterCliff12", 2 => "DirtHill2", 4 => "DirtCliff4", 8 => "DirtCliff8"]
+#Const C_BridgeRight		[0 => "RoadRaceBridgeWaterCliff12Mirror", 2 => "RoadRaceBridgeDirtHill2", 4 => "RoadRaceBridgeDirtCliff4", 8 => "RoadRaceBridgeDirtCliff8"]	// RoadRaceClipRight on side 0
+#Const C_BridgeLeft			[0 => "RoadRaceBridgeWaterCliff12", 2 => "RoadRaceBridgeDirtHill2Mirror", 4 => "RoadRaceBridgeDirtCliff4Mirror", 8 => "RoadRaceBridgeDirtCliff8Mirror"]	// RoadRaceClipLeft on side 0
+#Const C_BridgeStraights ["RoadRaceStraight", "RoadRaceStraightScreen", "RoadRaceStraightWindows"]	// Blocks a bridge may take the place of
+#Const C_BridgeName			"RoadRaceBridge"	// Name for counting refused crossings
+
 // Scenery
 // Arena platform blocks that can have a border or wall on their open sides
 #Const C_ArenaPlatform ["ArenaSimpleBase", "ArenaTurbo1", "ArenaCheckpointBase"]
@@ -244,15 +281,26 @@
 #Const C_ArenaBorders ["ArenaBorderStraightA", "ArenaBorderStraightA", "ArenaBorderStraightA", "ArenaBorderStraightTower"]
 // A wall, from the bottom up. The first piece makes the platform one cell wider, the others stand on it
 #Const C_WallRide ["ArenaSimpleBase", "ArenaWallRideStartStraight", "ArenaWallRideStraight"]
+// The second row of a wide platform
+#Const C_ArenaRamp			"ArenaRamp"				// Goes up from side 0 to side 2
+#Const C_ArenaLoopWall		"ArenaWallRideLoopStart"	// Two cells deep. You drive into it from side 0
+#Const C_ArenaLoopTop		"ArenaWallRideLoopEnd"	// Stands on top of it and curls over
+#Const C_LoopHeight			6	///< Levels between the two
+#Const C_ArenaDiag			"ArenaSimpleDiag"		// Platform on side 0 and 1
+#Const C_ArenaHalf			"ArenaSimpleHalfBase"	// Platform on side 2
+#Const C_ArenaTrench		"ArenaHallwayStraight"	// A trench from side 1 to side 3
+#Const C_ArenaTrenchCorner	"ArenaHallwayCorner"	// A trench from side 2 to side 3
+#Const C_ArenaTrenchWide	"ArenaHallway2WaysStraight"
+#Const C_ArenaLights ["DecoLightArenaStraightLeft", "DecoLightArenaStraightMed", "DecoLightArenaStraightRight"]
 #Const C_ClipPipe			"DecoPipelineClip"
 #Const C_ScreenBlocks ["ScreenBig2x1", "Screen2x1StraightA"]
-#Const C_DecoSide ["DecoTreesBig1X1", "DecoTreesMedium1X1", "DecoRocksMedium1x1", "DecoCactusMedium1X1", "DecoBushesMedium1X1", "DecoTreePineBig1X1", "DecoReffineryX2", "DecoTechnicsAntenna"]
-#Const C_DecoExtra ["DecoTreesBig1X1", "DecoTreesMedium1X1", "DecoRocksMedium1x1", "DecoCactusMedium1X1", "DecoBushesMedium1X1", "DecoTreePineBig1X1"]
+#Const C_DecoSide ["DecoTreesBig1X1", "DecoTreesMedium1X1", "DecoRocksMedium1x1", "DecoCactusMedium1X1", "DecoBushesMedium1X1", "DecoTreePineBig1X1", "Sequoias", "Sequoias", "DecoReffineryX2", "DecoTechnicsAntenna"]
+#Const C_DecoExtra ["Sequoias", "Sequoias", "DecoTreesBig1X1", "DecoTreesMedium1X1", "DecoRocksMedium1x1", "DecoCactusMedium1X1", "DecoBushesMedium1X1", "DecoTreePineBig1X1"]
 // Themes. A name that is there twice is used twice as often
-#Const C_DecoForest ["DecoTreesBig1X1", "DecoTreesBig1X1", "DecoTreesMedium1X1", "DecoTreesMedium1X1", "DecoTreePineBig1X1", "DecoTreePineBig1X1", "DecoBushesMedium1X1"]
+#Const C_DecoForest ["Sequoias", "Sequoias", "Sequoias", "Sequoias", "DecoTreesBig1X1", "DecoTreesBig1X1", "DecoTreesMedium1X1", "DecoTreesMedium1X1", "DecoTreePineBig1X1", "DecoTreePineBig1X1", "DecoBushesMedium1X1"]
 #Const C_DecoDesert ["DecoRocksMedium1x1", "DecoRocksMedium1x1", "DecoCactusMedium1X1", "DecoCactusMedium1X1", "DecoCactusMedium1X1", "DecoBushesMedium1X1"]
 #Const C_DecoIndustry ["DecoReffineryX2", "DecoReffineryX2", "DecoTechnicsAntenna", "DecoTechnicsAntenna", "DecoRocksMedium1x1"]
-#Const C_DecoShow ["DecoTreePineBig1X1", "DecoBushesMedium1X1", "DecoBushesMedium1X1", "DecoTechnicsAntenna"]
+#Const C_DecoShow ["Sequoias", "DecoTreePineBig1X1", "DecoBushesMedium1X1", "DecoBushesMedium1X1", "DecoTechnicsAntenna"]
 
 // ---------------------------------- //
 // Track planner
@@ -311,6 +359,7 @@ declare Text[] G_AreaNames;
 declare Int3[] G_AreaFrom;
 declare Int3[] G_AreaTo;
 declare Boolean[] G_AreaUnderRoad;	///< The road runs over this one
+declare Boolean G_CliffRoadOn;		///< Roads along a canyon may be used
 declare Boolean G_HillRoadOn;		///< RoadHill2 sections may be used
 declare Integer G_ShapeGroup;		///< Kind of stored blocks to use: 0 Arena and RoadRace, 1 RoadHill2, 2 RoadCave, 4 RoadRaceTilt, 5 RoadCaveDouble, 6 pipelines, 7 tubes, 8 RoadRace slopes, 9 switches, 10 parts of long Arena slopes, 11 banked bends
 declare Boolean G_CavesOn;			///< Caves may be used
@@ -329,6 +378,7 @@ declare Text[] G_EdgeNames;				///< Planned borders and walls of the Arena platf
 declare Int3[] G_EdgeCoords;
 declare Integer[] G_EdgeDirs;
 declare Boolean G_WallsOn;				///< Wall rides may be used, also over a gap in the platform
+declare Boolean[Integer] G_LoopWallAt;	///< The ones that are loop walls
 declare Integer[Integer] G_WallAt;		///< Walls along a gap: number of the planned block, and the side of the wall
 declare Integer G_NbGapBlocks;			///< Platform blocks left out in those gaps
 declare Integer G_NbGapEdges;			///< The first pieces in G_EdgeNames are the walls along the gaps
@@ -346,6 +396,22 @@ declare Boolean G_TubeOn;			///< Tube sections may be used
 declare Boolean G_TiltOn;			///< Tilted parts may be used
 declare Integer G_TiltRoom;			///< Blocks the RoadRace section that is being planned may use for a tilted part. 0 for none
 declare Integer G_NbTilts;
+// RoadRace over a canyon or hill, with bridges, see PlanBridges
+declare Boolean G_BridgesOn;		///< These crossings may be used
+declare Boolean[Integer] G_BridgeAt;	///< Numbers of the planned blocks in them
+declare Text[] G_BridgeNames;		///< Their terrain
+declare Int3[] G_BridgeFrom;
+declare Int3[] G_BridgeTo;
+declare Int3 G_BoxFrom;				///< Result of FindBox
+declare Int3 G_BoxTo;
+declare Integer G_CrossRoom;		///< Blocks the RoadRace section that is being planned may use for a crossing. 0 for none
+declare Boolean[Int3] G_Lake;		///< Columns of all lakes and canyons, as <X, 0, Z>
+declare Integer G_NbRamps;			///< Arena ramps in the road
+// The second row of wide platforms, see StyleWideParts
+declare Integer[] G_WideIndexes;	///< Number of the road block it is beside
+declare Integer[] G_WideSides;		///< Side of the road
+declare Integer[] G_LoopTops;		///< Loop walls that curl over at the top: number in G_EdgeNames
+declare Integer[] G_WideEdges;		///< Number in G_EdgeNames
 // Kinds of start and finish: 0 RoadMain, 1 RoadRace, 2 RoadRace the other way round (mirrored), 3 Arena
 declare Boolean G_AllowSlopes;		///< Slopes are fine now, even close to the finish
 declare Integer G_StartKind;
@@ -626,6 +692,8 @@ Integer GetShapeGroup(Text Name) {
 	if (TL::Find("RoadRaceSwitch", Name, False, True)) return 9;
 	if (TL::Find("RoadRaceBiSlope", Name, False, True) || TL::Find("RoadRaceSlopeStaight", Name, False, True)) return 8;
 	if (TL::Find("RoadRaceSlopeBase1", Name, False, True) || TL::Find("RoadRaceSlopeBase2", Name, False, True)) return 8;
+	if (C_CliffEnds.exists(Name) || C_CliffSlopes.exists(Name)) return 13;
+	if (TL::Find("Cliff12Road", Name, False, True)) return 12;
 	if (TL::Find("Hill2", Name, False, True)) return 1;
 	return 0;
 }
@@ -707,6 +775,27 @@ Void StoreAllShapes() {
 	StoreTwoWay("RoadHill2GTCurve2Out", <2, 2, 2>, <0, 0, 0>, 2, C_ClipHillLeft, <1, 0, 1>, 3, C_ClipHillRight);
 	StoreOneWay("RoadHill2CheckpointLeft", <1, 2, 1>, <0, 0, 0>, 2, C_ClipHillRight, <0, 0, 0>, 0, C_ClipHillLeft);
 	StoreOneWay("RoadHill2CheckpointRight", <1, 2, 1>, <0, 0, 0>, 2, C_ClipHillLeft, <0, 0, 0>, 0, C_ClipHillRight);
+	// Cliff12Road, see AddCliffSection
+	StoreTwoWay("Cliff12RoadHighToRoadMainA", <3, 14, 1>, <0, 0, 0>, 1, "Cliff12RoadHighClipRight", <2, 13, 0>, 3, C_ClipMain);
+	StoreTwoWay("Cliff12RoadHighToRoadMainA_mirror", <3, 14, 1>, <2, 0, 0>, 3, "Cliff12RoadHighClipLeft", <0, 13, 0>, 1, C_ClipMain);
+	StoreTwoWay("Cliff12RoadHighToMedSlope3A", <4, 13, 1>, <0, 0, 0>, 1, "Cliff12RoadHighClipRight", <3, 0, 0>, 3, "Cliff12RoadMedClipLeft");
+	StoreTwoWay("Cliff12RoadHighToMedSlope3A_Mirror", <4, 13, 1>, <0, 0, 0>, 1, "Cliff12RoadMedClipRight", <3, 0, 0>, 3, "Cliff12RoadHighClipLeft");
+	for (Times, 1, 2) {
+		StoreTwoWay("Cliff12RoadHighStraight", <1, 13, 1>, <0, 0, 0>, 1, "Cliff12RoadHighClipRight", <0, 0, 0>, 3, "Cliff12RoadHighClipLeft");
+		StoreTwoWay("Cliff12RoadMedStraight", <1, 13, 1>, <0, 0, 0>, 1, "Cliff12RoadMedClipRight", <0, 0, 0>, 3, "Cliff12RoadMedClipLeft");
+	}
+	StoreTwoWay("Cliff12RoadHighBase1", <1, 13, 1>, <0, 0, 0>, 2, "Cliff12RoadHighClipLeft", <0, 0, 0>, 3, "Cliff12RoadHighClipRight");
+	StoreTwoWay("Cliff12RoadHighCorner", <1, 13, 1>, <0, 0, 0>, 0, "Cliff12RoadHighClipRight", <0, 0, 0>, 1, "Cliff12RoadHighClipLeft");
+	StoreTwoWay("Cliff12RoadHighGTCurve2In", <2, 13, 2>, <0, 0, 0>, 2, "Cliff12RoadHighClipLeft", <1, 0, 1>, 3, "Cliff12RoadHighClipRight");
+	StoreTwoWay("Cliff12RoadHighGTCurve2Out", <2, 13, 2>, <0, 0, 0>, 2, "Cliff12RoadHighClipRight", <1, 0, 1>, 3, "Cliff12RoadHighClipLeft");
+	StoreTwoWay("Cliff12RoadMedBase1", <1, 13, 1>, <0, 0, 0>, 0, "Cliff12RoadMedClipRight", <0, 0, 0>, 3, "Cliff12RoadMedClipLeft");
+	StoreTwoWay("Cliff12RoadMedCorner", <1, 13, 1>, <0, 0, 0>, 2, "Cliff12RoadMedClipRight", <0, 0, 0>, 3, "Cliff12RoadMedClipLeft");
+	StoreTwoWay("Cliff12RoadMedGTCurve2IN", <2, 13, 2>, <0, 0, 0>, 1, "Cliff12RoadMedClipRight", <1, 0, 1>, 0, "Cliff12RoadMedClipLeft");
+	StoreTwoWay("Cliff12RoadMedGTCurve2OUT", <2, 13, 2>, <0, 0, 0>, 2, "Cliff12RoadMedClipRight", <1, 0, 1>, 3, "Cliff12RoadMedClipLeft");
+	StoreOneWay("Cliff12RoadHighCheckpointLeft", <1, 13, 1>, <0, 0, 0>, 2, "Cliff12RoadHighClipRight", <0, 0, 0>, 0, "Cliff12RoadHighClipLeft");
+	StoreOneWay("Cliff12RoadHighCheckpointRight", <1, 13, 1>, <0, 0, 0>, 2, "Cliff12RoadHighClipLeft", <0, 0, 0>, 0, "Cliff12RoadHighClipRight");
+	StoreOneWay("Cliff12RoadMedCheckpointLeft", <1, 13, 1>, <0, 0, 0>, 2, "Cliff12RoadMedClipRight", <0, 0, 0>, 0, "Cliff12RoadMedClipLeft");
+	StoreOneWay("Cliff12RoadMedCheckpointRight", <1, 13, 1>, <0, 0, 0>, 2, "Cliff12RoadMedClipLeft", <0, 0, 0>, 0, "Cliff12RoadMedClipRight");
 	// RoadCave
 	StoreTwoWay(C_CaveEntry, <1, 6, 3>, <0, 5, 2>, 0, C_ClipMain, <0, 0, 0>, 2, C_ClipCave);
 	for (Times, 1, 2) {
@@ -847,6 +936,8 @@ Boolean AddShape(Integer Shape) {
 	if (Coord.Y <= G_GroundY && C_AirOnly.exists(Name)) return False;
 	if (IsDeep) {
 		if (Coord.Y != G_GroundY - C_CaveDepth) return False;
+	} else if (Group == 12 || Group == 13) {
+		if (Coord.Y != G_GroundY - C_DeepLakeDepth) return False;
 	} else {
 		if (Coord.Y < G_GroundY) return False;
 		if (LastCell.Y < G_GroundY || LastCell.Y > G_GroundY + G_MaxHeight) return False;
@@ -857,6 +948,7 @@ Boolean AddShape(Integer Shape) {
 	foreach (Cell in G_ShapeCells[Shape]) {
 		declare Int3 OnMap = Coord + TurnCell(Cell, Size, Dir);
 		if (OnSurface && !IsFree(OnMap)) return False;
+		if ((Group == 12 || Group == 13) && !IsFreeDeep(OnMap)) return False;
 		if (IsDeep && !IsFreeDeep(OnMap)) return False;
 		AllColumns.add(<OnMap.X, 0, OnMap.Z>);
 	}
@@ -1305,6 +1397,227 @@ Integer PickRaceRise() {
 	return 1;
 }
 
+/// Has the game refused this block too often?
+Boolean IsRefused(Text Name) {
+	if (!G_Fails.existskey(Name)) return False;
+	return G_Fails[Name] >= C_MaxFailsPerBlock;
+}
+
+/// Add the block with this name that joins the given connection. Returns its number, or -1
+Integer AddNamedShape(Text Name, Text InClip) {
+	foreach (Shape => Other in G_ShapeNames) {
+		if (Other == Name && G_ShapeInClips[Shape] == InClip) {
+			if (AddShape(Shape)) return Shape;
+		}
+	}
+	return -1;
+}
+
+/// Direction of a planned RoadRace block in a section that is not mirrored
+Boolean IsNormalRace(Integer Index) {
+	return G_Dirs[Index] == (G_RaceDirs[G_Names[Index]] + G_HeadingHistory[Index] + 3) % 4;
+}
+
+/// Can this planned block be part of a crossing at this height? Flat RoadRace only
+Boolean IsFlatRace(Integer Index, Integer Y) {
+	if (Index < 1 || Index >= G_CellHistory.count) return False;
+	if (G_LeftOut.existskey(Index) || G_BridgeAt.existskey(Index) || IsSlope(Index)) return False;
+	if (G_CellHistory[Index].Y != Y || G_CellHistory[Index - 1].Y != Y) return False;
+	if (C_SectionEnds.exists(G_Names[Index]) || C_AirOnly.exists(G_Names[Index])) return False;
+	return TL::Find("RoadRace", G_Names[Index], False, True) && !TL::Find("Tilt", G_Names[Index], False, True);
+}
+
+/// Can a bridge take the place of this planned block?
+Boolean CanBeBridge(Integer Index) {
+	return C_BridgeStraights.exists(G_Names[Index]) && G_RaceDirs.existskey(G_Names[Index]) && G_HeadingHistory[Index] == G_HeadingHistory[Index - 1];
+}
+
+/// Put a bridge in the place of this planned block. Out: the road leaves the canyon or hill here
+Void SetBridge(Integer Index, Integer Level, Boolean Out) {
+	// Normal sections enter blocks at a Right end. Side 0 is the way in, or on the way out of the crossing the other end
+	declare Boolean RightFirst = IsNormalRace(Index);
+	if (Out) RightFirst = !RightFirst;
+	declare Text Name = C_BridgeLeft[Level];
+	if (RightFirst) Name = C_BridgeRight[Level];
+	declare Integer Heading = G_HeadingHistory[Index];
+	G_Names[Index] = Name;
+	if (Out) G_Dirs[Index] = Heading;
+	else G_Dirs[Index] = (Heading + 2) % 4;
+	declare Integer Y = G_GroundY;
+	if (Level == 0) Y = G_GroundY - C_DeepLakeDepth;
+	declare Int3 Coord = G_Coords[Index];
+	G_Coords[Index] = <Coord.X, Y, Coord.Z>;
+}
+
+/// Is there room for a canyon or hill here? Only the planned blocks First to Last may be on it
+Boolean HasRoomForCrossing(Int3 From, Int3 To, Integer First, Integer Last) {
+	if (From.X < 1 || From.Z < 1 || To.X > G_MapSize - 2 || To.Z > G_MapSize - 2) return False;
+	if (To.X - From.X >= C_BridgeMaxSize || To.Z - From.Z >= C_BridgeMaxSize) return False;
+	declare Boolean[Int3] Own;
+	Own.clear();
+	for (I, First, Last) {
+		foreach (Column in G_ColumnHistory[I]) {
+			Own[Column] = True;
+		}
+		foreach (Column in G_KeptHistory[I]) {
+			Own[Column] = True;	// Kept free for this
+		}
+	}
+	// The road just before and after it may be next to it
+	declare Boolean[Int3] Near;
+	Near.clear();
+	foreach (Column in G_ColumnHistory[First - 1]) {
+		Near[Column] = True;
+	}
+	if (Last + 1 < G_ColumnHistory.count) {
+		foreach (Column in G_ColumnHistory[Last + 1]) {
+			Near[Column] = True;
+		}
+	}
+	for (X, From.X - 1, To.X + 1) {
+		for (Z, From.Z - 1, To.Z + 1) {
+			declare Int3 Column = <X, 0, Z>;
+			declare Boolean Inside = X >= From.X && X <= To.X && Z >= From.Z && Z <= To.Z;
+			if (G_UsedDeep.existskey(Column)) return False;
+			if (G_Used.existskey(Column) && !Own.existskey(Column) && (Inside || !Near.existskey(Column))) return False;
+			foreach (I => Other in G_BridgeFrom) {
+				declare Int3 OtherTo = G_BridgeTo[I];
+				if (X >= Other.X - 1 && X <= OtherTo.X + 1 && Z >= Other.Z - 1 && Z <= OtherTo.Z + 1) return False;
+			}
+		}
+	}
+	return True;
+}
+
+/// Work out how big the canyon or hill between these two planned blocks must be. False when the road does not go straight over its edge
+Boolean FindBox(Integer First, Integer Last) {
+	// The box around the road in between, and one cell more: that is the edge
+	declare Int3 From = <99, 0, 99>;
+	declare Int3 To = <-1, 0, -1>;
+	for (I, First + 1, Last - 1) {
+		foreach (Column in G_ColumnHistory[I]) {
+			if (Column.X < From.X) From.X = Column.X;
+			if (Column.Z < From.Z) From.Z = Column.Z;
+			if (Column.X > To.X) To.X = Column.X;
+			if (Column.Z > To.Z) To.Z = Column.Z;
+		}
+	}
+	From = <From.X - 1, 0, From.Z - 1>;
+	To = <To.X + 1, 0, To.Z + 1>;
+	// The road must go straight over the edge at both ends
+	declare Integer SideIn = (G_HeadingHistory[First] + 2) % 4;
+	declare Integer SideOut = G_HeadingHistory[Last];
+	foreach (End in [First, Last]) {
+		declare Int3 Cell = G_CellHistory[End];
+		declare Integer Side = SideIn;
+		if (End == Last) Side = SideOut;
+		declare Boolean OnEdge = False;
+		if (Side == 0) OnEdge = Cell.Z == To.Z && Cell.X > From.X && Cell.X < To.X;
+		if (Side == 1) OnEdge = Cell.X == From.X && Cell.Z > From.Z && Cell.Z < To.Z;
+		if (Side == 2) OnEdge = Cell.Z == From.Z && Cell.X > From.X && Cell.X < To.X;
+		if (Side == 3) OnEdge = Cell.X == To.X && Cell.Z > From.Z && Cell.Z < To.Z;
+		if (!OnEdge) return False;
+	}
+	G_BoxFrom = From;
+	G_BoxTo = To;
+	return True;
+}
+
+/// Plan a canyon or hill under the road between these two planned blocks, which become bridges
+Boolean AddCrossing(Integer First, Integer Last) {
+	declare Integer Level = G_CellHistory[First].Y - G_GroundY;
+	if (!FindBox(First, Last)) return False;
+	declare Int3 From = G_BoxFrom;
+	declare Int3 To = G_BoxTo;
+	declare Integer SideIn = (G_HeadingHistory[First] + 2) % 4;
+	declare Integer SideOut = G_HeadingHistory[Last];
+	if (!HasRoomForCrossing(From, To, First, Last)) return False;
+	// Make it wider where there is room
+	for (Grow, 1, ML::Rand(2, 8)) {
+		declare Integer Side = ML::Rand(0, 3);
+		if (Side != SideIn && Side != SideOut) {
+			declare Int3 NewFrom = From;
+			declare Int3 NewTo = To;
+			if (Side == 0) NewTo.Z += 1;
+			if (Side == 1) NewFrom.X -= 1;
+			if (Side == 2) NewFrom.Z -= 1;
+			if (Side == 3) NewTo.X += 1;
+			if (HasRoomForCrossing(NewFrom, NewTo, First, Last)) {
+				From = NewFrom;
+				To = NewTo;
+			}
+		}
+	}
+	SetBridge(First, Level, False);
+	SetBridge(Last, Level, True);
+	for (I, First, Last) {
+		G_BridgeAt[I] = True;
+	}
+	G_BridgeNames.add(C_BridgeTerrain[Level]);
+	G_BridgeFrom.add(From);
+	G_BridgeTo.add(To);
+	return True;
+}
+
+/// Add RoadRace for a crossing: straight, or with a curve in it, and keep the cells around it free
+Boolean AddCrossingRoad(Boolean Climb, Text InClip, Integer Room) {
+	declare Integer Y = G_Cell.Y;
+	if (!C_BridgeTerrain.existskey(Y - G_GroundY) || G_LastRise != 0) return False;
+	if (IsRefused(C_BridgeName) || G_Names.count + 3 > G_Target - 2) return False;
+	declare Integer Length = ML::Rand(C_CrossingMin, C_CrossingMax);
+	if (Length > Room) Length = Room;
+	// A checkpoint can stand in the crossing, but only in a normal section: in the other one it points backwards
+	declare Boolean MayCheck = !Climb && G_RaceDirs.existskey(C_RaceCheckpoint);
+	declare Integer Most = G_CpMax - 1 - CountSinceCheckpoint();
+	if (!MayCheck && Length > Most) Length = Most;
+	if (Length < C_CrossingMin) return False;
+	declare Integer Before = G_Names.count;
+	declare Integer CurveAt = 0;
+	if (Length >= 4 && Chance(50)) CurveAt = ML::Rand(2, Length - 1);
+	declare Boolean Ok = True;
+	for (I, 1, Length) {
+		if (Ok && I == CurveAt) {
+			declare Text First = "RoadRaceGTCurve2In";
+			declare Text Second = "RoadRaceGTCurve2Out";
+			if (Chance(50)) {
+				First = "RoadRaceGTCurve2Out";
+				Second = "RoadRaceGTCurve2In";
+			}
+			Ok = AddNamedShape(First, InClip) >= 0;
+			if (!Ok) Ok = AddNamedShape(Second, InClip) >= 0;
+		}
+		else if (Ok) {
+			declare Text Name = C_RacePlainBlock;
+			// Now, when it would be too late after the crossing
+			if (MayCheck && I > 1 && I < Length && IsFlatBehind()) {
+				declare Integer Since = CountSinceCheckpoint();
+				if (Since >= G_CpEvery || (Since >= G_CpMin && Since + Length - I + 1 >= G_CpMax)) Name = C_RaceCheckpoint;
+			}
+			Ok = AddRaceStraight(Name, Climb);
+		}
+	}
+	declare Integer Last = G_Names.count - 1;
+	if (Ok) Ok = FindBox(Before, Last);
+	if (Ok) Ok = HasRoomForCrossing(G_BoxFrom, G_BoxTo, Before, Last);
+	if (!Ok) {
+		StepBack(G_Names.count - Before);
+		return False;
+	}
+	declare Int3[] Kept;
+	Kept.clear();
+	for (X, G_BoxFrom.X, G_BoxTo.X) {
+		for (Z, G_BoxFrom.Z, G_BoxTo.Z) {
+			declare Int3 Column = <X, 0, Z>;
+			if (!G_Used.existskey(Column)) {
+				G_Used[Column] = True;
+				Kept.add(Column);
+			}
+		}
+	}
+	G_KeptHistory[Last] = Kept;
+	return True;
+}
+
 /// Add the blocks between the two ends of a RoadRace section. Returns how many
 Integer AddRaceBody(Boolean IsMirrored, Integer NbSteps, Integer MaxSlopes) {
 	declare Boolean Climb = IsMirrored;
@@ -1333,6 +1646,28 @@ Integer AddRaceBody(Boolean IsMirrored, Integer NbSteps, Integer MaxSlopes) {
 				if (!Added) Added = AddPart(4, InClip, G_TiltRoom, C_TiltMinLength, C_TiltMaxLength);
 			}
 			G_TiltRoom = 0;
+		}
+		// Road for a crossing, one in a section
+		if (!Added && G_CrossRoom > 0 && CountSinceCheckpoint() < G_CpEvery) {
+			for (Try, 1, 3) {
+				if (!Added) Added = AddCrossingRoad(Climb, InClip, G_CrossRoom);
+			}
+			if (Added) {
+				G_CrossRoom = 0;
+				LastWasTurn = False;
+			}
+			// At this height there is no bridge: go one level up or down first
+			else if (!G_UpDown && I < NbSteps && !C_BridgeTerrain.existskey(G_Cell.Y - G_GroundY) && MaySlope() && (!Climb || HasRoomToClimb())) {
+				declare Integer ToEven = 3;
+				declare Integer LevelRise = -1;
+				if (Climb) {
+					ToEven = 1;
+					LevelRise = 1;
+				}
+				Added = AddPiece(C_RaceSlope, 1, 0, LevelRise, 0, TurnRaceDir(ToEven));
+				if (Added) NbSlopes -= 1;
+				LastWasTurn = False;
+			}
 		}
 		// Checkpoint
 		declare Boolean CpDue = CountSinceCheckpoint() >= G_CpEvery;
@@ -1466,10 +1801,20 @@ Boolean AddRaceSection(Integer MaxBlocks) {
 		G_TiltRoom = MaxBlocks - 2 - NbSteps;
 	}
 
+	// Or for a crossing with bridges
+	G_CrossRoom = 0;
+	if (G_BridgesOn && G_TiltRoom <= 0 && MaxBlocks >= C_CrossingMin + 5 && Chance(C_CrossingChance)) {
+		if (NbSteps > MaxBlocks - 2 - C_CrossingMin) NbSteps = MaxBlocks - 2 - C_CrossingMin;
+		if (NbSteps > 6) NbSteps = 6;
+		if (NbSteps < 4 && MaxBlocks >= C_CrossingMin + 6) NbSteps = 4;
+		G_CrossRoom = MaxBlocks - 2 - NbSteps;
+	}
+
 	if (!AddPiece(FirstName, 1, 0, 0, 0, TurnRaceDir(FirstDir))) return False;
 	G_MaySwitch = True;
 	declare Integer NbAdded = AddRaceBody(Climb, NbSteps, NbSlopes);
 	G_TiltRoom = 0;
+	G_CrossRoom = 0;
 	// Too short or no room: forget the whole section
 	if (NbAdded >= 2) {
 		if (AddRaceEnd(G_BodyClimb)) return True;
@@ -1612,7 +1957,7 @@ Boolean AddArenaStep() {
 
 /// A long straight platform, with room for a wall ride beside it
 Boolean AddArenaRunway(Integer Room) {
-	declare Integer Length = ML::Rand(5, 10);
+	declare Integer Length = ML::Rand(6, 10);
 	if (Length > Room) Length = Room;
 	declare Integer Since = CountSinceCheckpoint();
 	if (Length > G_CpMax + 1 + C_WallCpExtra - Since) Length = G_CpMax + 1 + C_WallCpExtra - Since;
@@ -1631,23 +1976,13 @@ Boolean AddArenaRunway(Integer Room) {
 /// Add something special to an Arena platform
 Boolean AddArenaSpecial(Integer Room) {
 	declare Integer Pick = ML::Rand(1, 100);
-	if (G_WallsOn && Pick <= 45) {
+	if (Pick <= 55) {
 		if (AddArenaRunway(Room)) return True;
 	}
 	if (Pick <= 85) {
 		if (AddArenaSlope(Room)) return True;
 	}
 	return AddArenaStep();
-}
-
-/// Add the block with this name that joins the given connection. Returns its number, or -1
-Integer AddNamedShape(Text Name, Text InClip) {
-	foreach (Shape => Other in G_ShapeNames) {
-		if (Other == Name && G_ShapeInClips[Shape] == InClip) {
-			if (AddShape(Shape)) return Shape;
-		}
-	}
-	return -1;
 }
 
 /// Number of banked bends in the plan
@@ -1939,12 +2274,6 @@ Boolean AddFinalSection() {
 	return False;
 }
 
-/// Has the game refused this block too often?
-Boolean IsRefused(Text Name) {
-	if (!G_Fails.existskey(Name)) return False;
-	return G_Fails[Name] >= C_MaxFailsPerBlock;
-}
-
 /// Pick a kind of start or finish from the ones that are ticked in the menu and exist
 Integer PickKind(Boolean IsStart, Boolean RaceAllowed) {
 	declare Integer[] RaceKinds;
@@ -2152,6 +2481,127 @@ Boolean IsRoadAhead() {
 			return Beyond.X > 0 && Beyond.X < G_MapSize - 1 && Beyond.Z > 0 && Beyond.Z < G_MapSize - 1;
 		}
 	}
+	return False;
+}
+
+/// Add some road along the canyon wall, on one ledge. Returns the connection the road goes on with, or nothing when there is no room
+Text AddCliffParts(Text InClip, Integer Count) {
+	declare Text Clip = InClip;
+	for (I, 1, Count) {
+		if (Clip != "") {
+			declare Integer Shape = -1;
+			if (CountSinceCheckpoint() >= G_CpEvery && IsFlatBehind()) Shape = AddShapeCheckpoint(Clip);
+			G_ShapeGroup = 12;
+			if (Shape < 0) Shape = AddRandomShape(Clip, False);
+			G_ShapeGroup = 0;
+			if (Shape < 0) Clip = "";
+			else Clip = GetPartner(G_ShapeOutClips[Shape]);
+		}
+	}
+	return Clip;
+}
+
+/// Add one of two blocks, whichever joins. Returns the connection the road goes on with, or nothing
+Text AddCliffLink(Text[] Links, Text InClip) {
+	declare Integer Pick = ML::Rand(0, 1);
+	for (Try, 0, 1) {
+		declare Integer Shape = AddNamedShape(Links[(Pick + Try) % 2], InClip);
+		if (Shape >= 0) return GetPartner(G_ShapeOutClips[Shape]);
+	}
+	return "";
+}
+
+/// A road along a canyon must not come close to itself: the canyon needs a row of its own
+Boolean IsCliffClear(Integer First) {
+	for (I, First, G_Names.count - 1) {
+		for (J, I + 2, G_Names.count - 1) {
+			foreach (Column in G_ColumnHistory[I]) {
+				foreach (Other in G_ColumnHistory[J]) {
+					declare Integer DistX = ML::Abs(Column.X - Other.X);
+					declare Integer DistZ = ML::Abs(Column.Z - Other.Z);
+					// Around a corner two blocks may only touch with their points
+					if (DistX <= 1 && DistZ <= 1 && (J > I + 2 || DistX + DistZ < 2)) return False;
+				}
+			}
+		}
+	}
+	return True;
+}
+
+/// Keep the canyon free of caves too
+Void KeepCliffDeep(Integer First) {
+	declare Int3[] Deep;
+	Deep.clear();
+	for (I, First, G_Names.count - 1) {
+		foreach (Column in G_ColumnHistory[I]) {
+			Deep.add(Column);
+		}
+	}
+	foreach (Column in G_KeptHistory[G_Names.count - 1]) {
+		Deep.add(Column);
+	}
+	declare Int3[] Added;
+	Added.clear();
+	foreach (Column in Deep) {
+		if (!G_UsedDeep.existskey(Column)) {
+			G_UsedDeep[Column] = True;
+			Added.add(Column);
+		}
+	}
+	G_DeepHistory[G_Names.count - 1] = Added;
+}
+
+/// Number of roads along a canyon in the plan
+Integer CountCliffRoads() {
+	declare Integer Count = 0;
+	foreach (Name in G_Names) {
+		if (C_CliffEnds.exists(Name)) Count += 1;
+	}
+	return Count / 2;
+}
+
+/// Add a road along the wall of a canyon: from RoadMain down to the ledge, along it, and up to RoadMain again
+Boolean AddCliffSection(Integer MaxBlocks) {
+	declare Integer Before = G_Names.count;
+	// First down to the ground
+	for (Times, 1, 2) {
+		if (G_Cell.Y > G_GroundY) {
+			if (!MaySlope() || !AddSlope(-1)) {
+				StepBack(G_Names.count - Before);
+				return False;
+			}
+		}
+	}
+	declare Integer Room = MaxBlocks - (G_Names.count - Before) - 4;	// Without the two ends and the flat road after it
+	if (G_Cell.Y != G_GroundY || Room < 2 || !MaySlope()) {
+		StepBack(G_Names.count - Before);
+		return False;
+	}
+	declare Integer First = G_Names.count;
+	for (Try, 1, 8) {
+		declare Text Clip = AddCliffLink(C_CliffEnds, C_ClipMain);
+		if (Room >= 6 && Chance(C_CliffLowChance)) {
+			// Also along the lower ledge
+			if (Clip != "") Clip = AddCliffParts(Clip, ML::Rand(1, 2));
+			if (Clip != "") Clip = AddCliffLink(C_CliffSlopes, Clip);
+			if (Clip != "") Clip = AddCliffParts(Clip, ML::Rand(2, 3));
+			if (Clip != "") Clip = AddCliffLink(C_CliffSlopes, Clip);
+			if (Clip != "" && G_Names.count - First - 1 < Room) Clip = AddCliffParts(Clip, 1);
+		} else {
+			declare Integer Most = Room;
+			if (Most > 6) Most = 6;
+			if (Clip != "") Clip = AddCliffParts(Clip, ML::Rand(2, Most));
+		}
+		if (Clip != "") Clip = AddCliffLink(C_CliffEnds, Clip);
+		if (Clip == C_ClipMain && CountFree(G_Cell, G_Heading, C_StraightAfterClimb + 3) >= C_StraightAfterClimb + 3 && IsCliffClear(First)) {
+			if (KeepHillFree(First)) {
+				KeepCliffDeep(First);
+				return True;
+			}
+		}
+		StepBack(G_Names.count - First);
+	}
+	StepBack(G_Names.count - Before);
 	return False;
 }
 
@@ -2377,21 +2827,25 @@ Boolean IsPlatformStraight(Integer Index) {
 	return C_ArenaPlatform.exists(G_Names[Index]) && G_RiseHistory[Index] == 0 && G_HeadingHistory[Index] == G_HeadingHistory[Index - 1];
 }
 
-/// Can a wall stand beside this block?
-Boolean HasRoomForWall(Integer Index, Integer Side) {
-	declare Int3 Cell = G_CellHistory[Index] + GetStep(Side, 1);
-	if (!IsFree(Cell)) return False;
-	// Keep the road before the start and behind the finish open
-	if (Cell == G_Coords[0] + GetStep((G_HeadingHistory[0] + 2) % 4, 1)) return False;
-	for (I, 1, 3) {
-		declare Int3 Behind = G_Coords[G_Coords.count - 1] + GetStep(G_FinishHeading, I);
-		if (Cell.X == Behind.X && Cell.Z == Behind.Z) return False;
+/// Can a wall stand beside this block? A loop wall is two cells deep
+Boolean HasRoomForWall(Integer Index, Integer Side, Boolean IsLoop) {
+	declare Integer Depth = 1;
+	if (IsLoop) Depth = 2;
+	for (Row, 1, Depth) {
+		declare Int3 Cell = G_CellHistory[Index] + GetStep(Side, Row);
+		if (!IsFree(Cell)) return False;
+		// Keep the road before the start and behind the finish open
+		if (Cell == G_Coords[0] + GetStep((G_HeadingHistory[0] + 2) % 4, 1)) return False;
+		for (I, 1, 3) {
+			declare Int3 Behind = G_Coords[G_Coords.count - 1] + GetStep(G_FinishHeading, I);
+			if (Cell.X == Behind.X && Cell.Z == Behind.Z) return False;
+		}
 	}
 	return True;
 }
 
 /// Try a gap of this length in the platform, from this block, with a wall on this side of the road
-Boolean AddWallGap(Integer First, Integer Length, Integer Turn) {
+Boolean AddWallGap(Integer First, Integer Length, Integer Turn, Boolean IsLoop) {
 	declare Integer Last = First + Length - 1;
 	// Straight platform two blocks before and two after the gap
 	for (I, First - 2, Last + 2) {
@@ -2402,20 +2856,25 @@ Boolean AddWallGap(Integer First, Integer Length, Integer Turn) {
 	}
 	declare Integer Side = (G_HeadingHistory[First] + Turn) % 4;
 	for (I, First - 1, Last + 1) {
-		if (C_ShapeCheckpoints.exists(G_Names[I]) || !HasRoomForWall(I, Side)) return False;
+		if (C_ShapeCheckpoints.exists(G_Names[I]) || !HasRoomForWall(I, Side, IsLoop)) return False;
 	}
 	// The wall begins one or two blocks before the gap, and ends one or two after it
 	declare Integer From = First - 1;
 	declare Integer To = Last + 1;
-	if (Chance(50) && !C_ShapeCheckpoints.exists(G_Names[First - 2]) && HasRoomForWall(First - 2, Side)) From = First - 2;
-	if (Chance(50) && !C_ShapeCheckpoints.exists(G_Names[Last + 2]) && HasRoomForWall(Last + 2, Side)) To = Last + 2;
+	if (Chance(50) && !C_ShapeCheckpoints.exists(G_Names[First - 2]) && HasRoomForWall(First - 2, Side, IsLoop)) From = First - 2;
+	if (Chance(50) && !C_ShapeCheckpoints.exists(G_Names[Last + 2]) && HasRoomForWall(Last + 2, Side, IsLoop)) To = Last + 2;
 	for (I, From, To) {
-		declare Int3 Cell = G_CellHistory[I] + GetStep(Side, 1);
-		declare Int3 Column = <Cell.X, 0, Cell.Z>;
 		G_WallAt[I] = Side;
-		G_Used[Column] = True;
+		if (IsLoop) G_LoopWallAt[I] = True;
 		declare Int3[] Kept = G_KeptHistory[I];
-		Kept.add(Column);
+		for (Row, 1, 2) {
+			if (Row == 1 || IsLoop) {
+				declare Int3 Cell = G_CellHistory[I] + GetStep(Side, Row);
+				declare Int3 Column = <Cell.X, 0, Cell.Z>;
+				G_Used[Column] = True;
+				Kept.add(Column);
+			}
+		}
 		G_KeptHistory[I] = Kept;
 		if (I >= First && I <= Last) {
 			G_LeftOut[I] = True;
@@ -2430,6 +2889,7 @@ Boolean AddWallGap(Integer First, Integer Length, Integer Turn) {
  */
 Void PlanWallGaps() {
 	G_WallAt.clear();
+	G_LoopWallAt.clear();
 	G_NbGapBlocks = 0;
 	if (!G_WallsOn) return;
 	declare Integer NbGaps = 0;
@@ -2437,18 +2897,80 @@ Void PlanWallGaps() {
 	for (First, 4, G_CellHistory.count - 1) {
 		if (First >= Next && NbGaps < C_MaxWallGaps && IsPlatformStraight(First)) {
 			// A random length. When that does not fit, shorter ones
+			declare Boolean IsLoop = Chance(C_LoopGapChance) && !IsRefused(C_ArenaLoopWall);
+			declare Integer Shortest = C_WallGapMin;
 			declare Integer Longest = ML::Rand(C_WallGapMin, C_WallGapMax);
+			if (IsLoop) {
+				Shortest = C_LoopGapMin;
+				Longest = ML::Rand(C_LoopGapMin, C_LoopGapMax);
+			}
 			declare Integer Turn = 1 + 2 * ML::Rand(0, 1);
-			for (Shorter, 0, Longest - C_WallGapMin) {
+			for (Shorter, 0, Longest - Shortest) {
 				for (Pick, 1, 2) {
 					if (First >= Next && Chance(C_WallGapChance)) {
-						if (AddWallGap(First, Longest - Shorter, Turn)) {
+						if (AddWallGap(First, Longest - Shorter, Turn, IsLoop)) {
 							NbGaps += 1;
 							Next = First + Longest - Shorter + 4;
 						}
 					}
 					Turn = 4 - Turn;
 				}
+			}
+		}
+	}
+}
+
+/** RoadRace goes over a canyon with water when it is on the ground, and over a hill or cliff when it is
+ *	as high as one. A bridge stands on the edge at both ends
+ */
+Void PlanBridges() {
+	G_BridgeAt.clear();
+	G_BridgeNames.clear();
+	G_BridgeFrom.clear();
+	G_BridgeTo.clear();
+	if (!G_BridgesOn || IsRefused(C_BridgeName)) return;
+	declare Integer Next = 2;
+	for (First, 2, G_CellHistory.count - 5) {
+		if (First >= Next && G_BridgeNames.count < C_MaxBridges) {
+			declare Integer Y = G_CellHistory[First].Y;
+			if (C_BridgeTerrain.existskey(Y - G_GroundY) && IsFlatRace(First, Y) && CanBeBridge(First)) {
+				// How far does it go on like this?
+				declare Integer Longest = First;
+				for (I, First + 1, First + 8) {
+					if (Longest == I - 1 && I <= G_CellHistory.count - 3 && IsFlatRace(I, Y)) Longest = I;
+				}
+				declare Boolean Wanted = Chance(C_BridgeChance);
+				for (Shorter, 0, 8) {
+					declare Integer Last = Longest - Shorter;
+					if (Wanted && Last >= First + 2 && CanBeBridge(Last)) {
+						if (AddCrossing(First, Last)) {
+							Wanted = False;
+							Next = Last + 2;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+/// Ramps in the Arena road, where enough straight platform follows to land on
+Void PlanRamps() {
+	G_NbRamps = 0;
+	if (IsRefused(C_ArenaRamp)) return;
+	declare Integer Next = 4;
+	for (I, 4, G_CellHistory.count - 1 - C_RampLanding) {
+		if (I >= Next && G_NbRamps < C_MaxRamps && G_Names[I] == C_ArenaPlainBlock) {
+			declare Boolean Fits = True;
+			for (J, I - 1, I + C_RampLanding) {
+				if (!IsPlatformStraight(J) || G_LeftOut.existskey(J) || G_WallAt.existskey(J)) Fits = False;
+				else if (J > I && G_Names[J] != C_ArenaPlainBlock) Fits = False;
+			}
+			if (Fits && Chance(C_RampChance)) {
+				G_Names[I] = C_ArenaRamp;
+				G_Dirs[I] = (G_HeadingHistory[I] + 2) % 4;
+				G_NbRamps += 1;
+				Next = I + C_RampLanding + 1;
 			}
 		}
 	}
@@ -2475,6 +2997,11 @@ Void PlanTrack(Integer Target, Integer CpMin, Integer CpMax, Integer TurnChance,
 	G_KeptHistory.clear();
 	G_DeepHistory.clear();
 	G_UsedDeep.clear();
+	G_BridgeFrom.clear();
+	G_BridgeTo.clear();
+	G_BridgeAt.clear();
+	G_LeftOut.clear();
+	G_CrossRoom = 0;
 	G_Target = Target;
 	G_CpMin = CpMin;
 	G_CpMax = CpMax;
@@ -2621,6 +3148,10 @@ Void PlanTrack(Integer Target, Integer CpMin, Integer CpMax, Integer TurnChance,
 			if (IsRoadAhead()) ThisChance = C_CaveUnderChance;
 			if (Chance(ThisChance) && CountCaves() < MaxCaves) Added = AddCaveSection(Room);
 		}
+		// A road along the wall of a canyon
+		if (!Added && MayRest && G_CliffRoadOn && !OnlySections && FreeWheeling <= 0 && G_Cell.Y <= G_GroundY + 2 && !C_SectionEnds.exists(LastName)) {
+			if (Chance(C_CliffRoadChance) && CountCliffRoads() * C_CliffRoadPer < Target) Added = AddCliffSection(Room);
+		}
 		// Up and down: slopes come first, wherever they are allowed
 		if (!Added && G_UpDown && HillChance > 0 && !OnlySections && FreeWheeling <= 0) {
 			UpdateGoal();
@@ -2628,6 +3159,7 @@ Void PlanTrack(Integer Target, Integer CpMin, Integer CpMax, Integer TurnChance,
 			MayRest = G_WaveRest > 0 && !C_SectionEnds.exists(LastName);
 			G_WaveRest -= 1;
 			if (MayRest && G_CavesOn && G_Cell.Y <= G_GroundY + 2 && CountCaves() < MaxCaves && Chance(60)) Added = AddCaveSection(Room);
+			if (!Added && MayRest && G_CliffRoadOn && G_Cell.Y <= G_GroundY + 2 && CountCliffRoads() * C_CliffRoadPer < Target && Chance(60)) Added = AddCliffSection(Room);
 			if (!Added && MayRest && G_HillRoadOn && G_Cell.Y <= G_GroundY + 2 && CountHillRoads() < MaxHillRoads && Chance(60)) Added = AddHillRoadSection(Room);
 			if (!Added && MayRest && G_TubeOn && CountTubes() < MaxTubes && Chance(50)) Added = AddTubeSection(Room);
 			if (!Added && MayRest && G_ArenaOn && CountArenaSections() < MaxArenas) Added = AddArenaSection(Room);
@@ -2734,6 +3266,8 @@ Void PlanTrack(Integer Target, Integer CpMin, Integer CpMax, Integer TurnChance,
 	LeaveOutSigns();
 	PlanSmoothRoad();
 	PlanWallGaps();
+	PlanRamps();
+	PlanBridges();
 }
 
 /// Up and down: does the planned road really go up high and down again, or the other way round?
@@ -2764,6 +3298,8 @@ Boolean CanRaise(Int3 From, Int3 To, Integer Height) {
 	for (X, From.X - 1, To.X + 1) {
 		for (Z, From.Z - 1, To.Z + 1) {
 			if (G_AreaTaken.existskey(<X, 0, Z>)) return False;
+			// Height 1 is water: not on top of a cave
+			if (Height == 1 && G_UsedDeep.existskey(<X, 0, Z>)) return False;
 			if (G_Clear.existskey(<X, 0, Z>)) {
 				if (G_Clear[<X, 0, Z>] < Height) return False;
 			}
@@ -2803,7 +3339,8 @@ Boolean AddArea(Int3 Start, Integer Height, Text Name) {
 	}
 	for (X, From.X, To.X) {
 		for (Z, From.Z, To.Z) {
-			G_AreaHeight[<X, 0, Z>] = G_GroundY + Height;
+			if (Name == C_Lake || Name == C_DeepLake) G_Lake[<X, 0, Z>] = True;
+			else G_AreaHeight[<X, 0, Z>] = G_GroundY + Height;
 		}
 	}
 	G_AreaNames.add(Name);
@@ -2824,7 +3361,41 @@ Void FreeArea(Integer Index) {
 			declare Boolean Removed = False;
 			if (G_AreaTaken.existskey(Column)) Removed = G_AreaTaken.removekey(Column);
 			if (G_AreaHeight.existskey(Column)) Removed = G_AreaHeight.removekey(Column);
+			if (G_Lake.existskey(Column)) Removed = G_Lake.removekey(Column);
 		}
+	}
+}
+
+/// Plan a lake here. It may be under road that is one level up. False when there is no room
+Boolean AddLake(Int3 Start) {
+	if (Chance(C_DeepLakeChance)) return AddArea(Start, 1, C_DeepLake);
+	return AddArea(Start, 1, C_Lake);
+}
+
+/// The canyons and hills that belong to a crossing are always there, and come before the road
+Void AddBridgeAreas() {
+	foreach (I => Name in G_BridgeNames) {
+		declare Int3 From = G_BridgeFrom[I];
+		declare Int3 To = G_BridgeTo[I];
+		for (X, From.X - 1, To.X + 1) {
+			for (Z, From.Z - 1, To.Z + 1) {
+				G_AreaTaken[<X, 0, Z>] = True;
+			}
+		}
+		declare Integer Height = 0;
+		foreach (Level => Other in C_BridgeTerrain) {
+			if (Other == Name) Height = Level;
+		}
+		for (X, From.X, To.X) {
+			for (Z, From.Z, To.Z) {
+				if (Height == 0) G_Lake[<X, 0, Z>] = True;
+				else G_AreaHeight[<X, 0, Z>] = G_GroundY + Height;
+			}
+		}
+		G_AreaNames.add(Name);
+		G_AreaFrom.add(<From.X, G_GroundY, From.Z>);
+		G_AreaTo.add(<To.X, G_GroundY, To.Z>);
+		G_AreaUnderRoad.add(False);
 	}
 }
 
@@ -2837,7 +3408,10 @@ Void PlanTerrain() {
 	G_AreaFrom.clear();
 	G_AreaTo.clear();
 	G_AreaUnderRoad.clear();
+	G_Lake.clear();
+	AddBridgeAreas();
 	if (G_NbAreas <= 0) return;
+	declare Integer NbFixed = G_AreaNames.count;
 
 	// Free levels under each road block. The finish has no history, so add it with some road behind it
 	foreach (I => Columns in G_ColumnHistory) {
@@ -2871,7 +3445,7 @@ Void PlanTerrain() {
 			if (!StartAdded && StartCoord.Y >= G_GroundY + 2) StartAdded = AddArea(StartColumn, 2, C_TerrainHill);
 		}
 		for (Try, 1, G_NbAreas * 6) {
-			if (G_AreaNames.count * 3 < G_NbAreas * 2) {
+			if ((G_AreaNames.count - NbFixed) * 3 < G_NbAreas * 2) {
 				declare Integer Index = ML::Rand(1, G_ColumnHistory.count - 1);
 				declare Int3[] Columns = G_ColumnHistory[Index];
 				declare Integer Clear = 0;
@@ -2881,7 +3455,8 @@ Void PlanTerrain() {
 					Clear = G_Clear[Column];
 				}
 				declare Boolean Added = False;
-				if (Clear >= 8) Added = AddArea(Column, 8, C_TerrainHighCliff);
+				if (Clear >= 1 && Chance(C_LakeChance)) Added = AddLake(Column);
+				if (!Added && Clear >= 8) Added = AddArea(Column, 8, C_TerrainHighCliff);
 				if (!Added && Clear >= 4) Added = AddArea(Column, 4, C_TerrainCliff);
 				if (!Added && Clear >= 2) Added = AddArea(Column, 2, C_TerrainHill);
 			}
@@ -2890,14 +3465,15 @@ Void PlanTerrain() {
 	// Then anywhere else
 	for (Try, 1, G_NbAreas * 8) {
 		if (Try % 5 == 0) yield;
-		if (G_AreaNames.count < G_NbAreas) {
+		if (G_AreaNames.count - NbFixed < G_NbAreas) {
 			declare Int3 Cell = <ML::Rand(1, G_MapSize - 2), 0, ML::Rand(1, G_MapSize - 2)>;
 			if (!G_Clear.existskey(Cell)) {
 				declare Boolean Added = False;
 				declare Integer Pick = ML::Rand(1, 4);
-				if (Pick == 1) Added = AddArea(Cell, 8, C_TerrainHighCliff);
-				if (Pick == 2) Added = AddArea(Cell, 4, C_TerrainCliff);
-				if (Pick >= 3) Added = AddArea(Cell, 2, C_TerrainHill);
+				if (Chance(C_LakeChance)) Added = AddLake(Cell);
+				else if (Pick == 1) Added = AddArea(Cell, 8, C_TerrainHighCliff);
+				else if (Pick == 2) Added = AddArea(Cell, 4, C_TerrainCliff);
+				else Added = AddArea(Cell, 2, C_TerrainHill);
 			}
 		}
 	}
@@ -2927,7 +3503,7 @@ Boolean IsOnTerrain(Integer Index) {
 
 /// Is this column free of road and other scenery?
 Boolean IsFreeForScenery(Int3 Cell) {
-	return IsFree(Cell) && !G_SceneryTaken.existskey(<Cell.X, 0, Cell.Z>);
+	return IsFree(Cell) && !G_SceneryTaken.existskey(<Cell.X, 0, Cell.Z>) && !G_Lake.existskey(<Cell.X, 0, Cell.Z>);
 }
 
 /// Height of the ground here, with the hills and cliffs
@@ -2988,8 +3564,20 @@ Void AddWidePiece(Text Name, Int3 Coord, Integer Dir, Int3[] Columns) {
 }
 
 /// Plan a wall ride beside this planned block. In a gap of the platform it stands free, elsewhere on one more platform block
-Void AddWall(Integer Index, Integer Side) {
+Void AddWall(Integer Index, Integer Side, Boolean IsLoop) {
 	declare Int3 Cell = G_CellHistory[Index] + GetStep(Side, 1);
+	if (IsLoop) {
+		// One block, two cells deep, with its low side towards the road
+		declare Integer Dir = (Side + 2) % 4;
+		declare Int3 Part = TurnCell(<0, 0, 1>, <1, 6, 2>, Dir);
+		declare Int3 Behind = Cell + GetStep(Side, 1);
+		declare Int3[] Columns;
+		Columns.clear();
+		Columns.add(<Cell.X, 0, Cell.Z>);
+		Columns.add(<Behind.X, 0, Behind.Z>);
+		AddWidePiece(C_ArenaLoopWall, <Cell.X - Part.X, Cell.Y, Cell.Z - Part.Z>, Dir, Columns);
+		return;
+	}
 	declare Integer Group = 1;
 	if (G_EdgeGroups.count > 0) Group = G_EdgeGroups[G_EdgeGroups.count - 1] + 1;
 	foreach (Level => Name in C_WallRide) {
@@ -3009,8 +3597,102 @@ Boolean IsFreeForPlatform(Int3 Cell) {
 	return GetTop(Cell) < Cell.Y || (GetTop(Cell) == Cell.Y && IsLevelGround(Cell));
 }
 
+/// Direction for a block that has something on two sides next to each other. First is the lowest of the two for direction 0
+Integer GetCornerDir(Integer SideA, Integer SideB, Integer First) {
+	if (SideB == (SideA + 1) % 4) return (SideA + 4 - First) % 4;
+	return (SideB + 4 - First) % 4;
+}
+
+/// Give one stretch of the second row of a platform something special
+Void StyleWideRun(Integer From, Integer To) {
+	declare Integer Length = To - From + 1;
+	if (Length < 2 || !Chance(C_StyleChance)) return;
+	declare Integer Heading = G_HeadingHistory[G_WideIndexes[From]];
+	declare Integer Side = G_WideSides[From];
+	declare Integer Back = (Heading + 2) % 4;
+	declare Integer ToRoad = (Side + 2) % 4;
+	declare Integer Style = ML::Rand(1, 7);
+	if (Style == 6 && Length < 4) Style = 1;
+	if (Style == 3 && Length < 3) Style = 2;
+	declare Boolean WithTop = Chance(C_LoopTopChance);
+	declare Integer LightKind = ML::Rand(0, C_ArenaLights.count - 1);
+	for (I, From, To) {
+		declare Integer Edge = G_WideEdges[I];
+		declare Boolean IsFirst = I == From;
+		declare Boolean IsLast = I == To;
+		if (Style == 1) {
+			// Lights, with slanted ends
+			G_EdgeNames[Edge] = C_ArenaLights[LightKind];
+			G_EdgeDirs[Edge] = Heading;
+			if (IsFirst || IsLast) {
+				G_EdgeNames[Edge] = C_ArenaDiag;
+				if (IsFirst) G_EdgeDirs[Edge] = GetCornerDir(ToRoad, Heading, 0);
+				else G_EdgeDirs[Edge] = GetCornerDir(ToRoad, Back, 0);
+			}
+		}
+		if (Style == 2) {
+			G_EdgeNames[Edge] = C_ArenaHalf;
+			G_EdgeDirs[Edge] = Side;
+		}
+		if (Style == 3) {
+			// A trench along the road that begins and ends at the outer edge
+			G_EdgeNames[Edge] = C_ArenaTrench;
+			G_EdgeDirs[Edge] = (Heading + 1) % 4;
+			if (IsFirst || IsLast) {
+				G_EdgeNames[Edge] = C_ArenaTrenchCorner;
+				if (IsFirst) G_EdgeDirs[Edge] = GetCornerDir(Side, Heading, 2);
+				else G_EdgeDirs[Edge] = GetCornerDir(Side, Back, 2);
+			}
+		}
+		if (Style == 4) {
+			G_EdgeNames[Edge] = C_ArenaTrenchWide;
+			G_EdgeDirs[Edge] = (Heading + 1) % 4;
+		}
+		if (Style == 5) {
+			G_EdgeNames[Edge] = C_ArenaLights[LightKind];
+			G_EdgeDirs[Edge] = Heading;
+		}
+		if (Style == 6 && I == From + 1) {
+			// A ramp beside the road, for who wants to jump
+			G_EdgeNames[Edge] = C_ArenaRamp;
+			G_EdgeDirs[Edge] = Back;
+		}
+		if (Style == 7) {
+			// Loop walls, two cells deep. The part next to the road is flat
+			declare Int3 Cell = G_EdgeCoords[Edge];
+			declare Int3 Behind = Cell + GetStep(Side, 1);
+			if (IsFreeForPlatform(Behind)) {
+				G_EdgeNames[Edge] = C_ArenaLoopWall;
+				G_EdgeDirs[Edge] = ToRoad;
+				declare Int3 Part = TurnCell(<0, 0, 1>, <1, 6, 2>, ToRoad);
+				G_EdgeCoords[Edge] = <Cell.X - Part.X, Cell.Y, Cell.Z - Part.Z>;
+				G_SceneryTaken[<Behind.X, 0, Behind.Z>] = True;
+				if (WithTop) G_LoopTops.add(Edge);
+			}
+		}
+	}
+}
+
+/// Find the stretches without slopes in the second rows
+Void StyleWideParts() {
+	declare Integer First = 0;
+	for (I, 1, G_WideIndexes.count) {
+		declare Boolean GoesOn = False;
+		if (I < G_WideIndexes.count) GoesOn = G_WideIndexes[I] == G_WideIndexes[I - 1] + 1 && G_WideSides[I] == G_WideSides[I - 1];
+		if (GoesOn) GoesOn = G_EdgeNames[G_WideEdges[I]] == G_EdgeNames[G_WideEdges[First]];
+		if (!GoesOn) {
+			if (G_EdgeNames[G_WideEdges[First]] == C_ArenaPlainBlock) StyleWideRun(First, I - 1);
+			First = I;
+		}
+	}
+}
+
 /// Make parts of the Arena platforms two blocks wide: slopes, straights, and the steps to the side
 Void PlanWideParts() {
+	G_WideIndexes.clear();
+	G_LoopTops.clear();
+	G_WideSides.clear();
+	G_WideEdges.clear();
 	for (Pick, 0, 1) {
 		declare Integer Turn = 1 + 2 * Pick;	// Right, then left
 		declare Integer NbLeft = 0;	// Blocks this wide part may still have
@@ -3040,6 +3722,9 @@ Void PlanWideParts() {
 					declare Text Wide = C_ArenaPlainBlock;
 					if (IsSlopePart) Wide = Name;
 					AddWidePiece(Wide, Coord + GetStep(Side, 1), G_Dirs[I], Columns);
+					G_WideIndexes.add(I);
+					G_WideSides.add(Side);
+					G_WideEdges.add(G_EdgeNames.count - 1);
 				}
 			}
 		}
@@ -3072,7 +3757,7 @@ Void PlanArenaEdges(Boolean Borders, Boolean Walls) {
 	G_EdgeGroups.clear();
 	// First the walls along the gaps: the road needs them, whatever is ticked now
 	foreach (Index => Side in G_WallAt) {
-		AddWall(Index, Side);
+		AddWall(Index, Side, G_LoopWallAt.existskey(Index));
 	}
 	G_NbGapEdges = G_EdgeNames.count;
 	if (Walls) {
@@ -3095,7 +3780,7 @@ Void PlanArenaEdges(Boolean Borders, Boolean Walls) {
 						declare Integer Length = ML::Rand(2, Longest);
 						declare Integer Offset = ML::Rand(0, Run.count - Length);
 						for (J, Offset, Offset + Length - 1) {
-							AddWall(Run[J], (G_HeadingHistory[Run[J]] + Turn) % 4);
+							AddWall(Run[J], (G_HeadingHistory[Run[J]] + Turn) % 4, False);
 						}
 					}
 					Run.clear();
@@ -3104,6 +3789,7 @@ Void PlanArenaEdges(Boolean Borders, Boolean Walls) {
 		}
 	}
 	PlanWideParts();
+	StyleWideParts();
 	if (Borders) {
 		for (I, 1, G_CellHistory.count - 1) {
 			for (Side, 0, 3) {
@@ -3115,6 +3801,14 @@ Void PlanArenaEdges(Boolean Borders, Boolean Walls) {
 				}
 			}
 		}
+	}
+	// Last, because a piece on top has the group of the piece below it
+	foreach (Edge in G_LoopTops) {
+		declare Int3 Below = G_EdgeCoords[Edge];
+		G_EdgeNames.add(C_ArenaLoopTop);
+		G_EdgeCoords.add(<Below.X, Below.Y + C_LoopHeight, Below.Z>);
+		G_EdgeDirs.add(G_EdgeDirs[Edge]);
+		G_EdgeGroups.add(G_EdgeGroups[Edge]);
 	}
 }
 
@@ -3408,6 +4102,8 @@ Text GetLayerMapConstructor() {
 <frame posn=".5 -43.5 1">
 <label class="lblName" posn="-32.5" sizen="26 5" text="RoadHill2" ScriptEvents="1" id="Label_Use15"/>
 <quad posn="-5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use15" ScriptEvents="1"/>
+<label class="lblName" posn="4" sizen="26 5" text="Cliff road" ScriptEvents="1" id="Label_Use16"/>
+<quad posn="27.5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use16" ScriptEvents="1"/>
 </frame>
 </frame>
 <frame id="Frame_Tab2" hidden="1">
@@ -3424,16 +4120,16 @@ Text GetLayerMapConstructor() {
 <entry class="entryValue" id="Entry_7" default="{{{C_DecoExtraAmount}}}"/>
 </frame>
 <frame posn=".5 -28.5 1">
-<label class="lblName" posn="-32.5" sizen="26 5" text="Terrain" ScriptEvents="1" id="Label_Use16"/>
-<quad posn="-5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use16" ScriptEvents="1"/>
-<label class="lblName" posn="4" sizen="26 5" text="Pipelines" ScriptEvents="1" id="Label_Use17"/>
-<quad posn="27.5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use17" ScriptEvents="1"/>
+<label class="lblName" posn="-32.5" sizen="26 5" text="Terrain" ScriptEvents="1" id="Label_Use17"/>
+<quad posn="-5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use17" ScriptEvents="1"/>
+<label class="lblName" posn="4" sizen="26 5" text="Pipelines" ScriptEvents="1" id="Label_Use18"/>
+<quad posn="27.5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use18" ScriptEvents="1"/>
 </frame>
 <frame posn=".5 -33.5 1">
-<label class="lblName" posn="-32.5" sizen="26 5" text="Screens" ScriptEvents="1" id="Label_Use18"/>
-<quad posn="-5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use18" ScriptEvents="1"/>
-<label class="lblName" posn="4" sizen="26 5" text="Popup" ScriptEvents="1" id="Label_Use19"/>
-<quad posn="27.5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use19" ScriptEvents="1"/>
+<label class="lblName" posn="-32.5" sizen="26 5" text="Screens" ScriptEvents="1" id="Label_Use19"/>
+<quad posn="-5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use19" ScriptEvents="1"/>
+<label class="lblName" posn="4" sizen="26 5" text="Popup" ScriptEvents="1" id="Label_Use20"/>
+<quad posn="27.5 -.2" sizen="5 5" halign="right" valign="center" style="Icons64x64_1" substyle="Check" id="Quad_Use20" ScriptEvents="1"/>
 </frame>
 <label posn="-32 -37.3 1" valign="center2" textsize="1" textcolor="000" text="Theme (also for New scenery)"/>
 <quad posn="-22 -41 1" sizen="22 5.6" halign="center" valign="center" bgcolor="3B3F" id="Quad_Theme0" hidden="1"/>
@@ -3532,7 +4228,6 @@ main() {
 	declare Label_PresetInfo <=> (Page.GetFirstChild("Label_PresetInfo") as CMlLabel);
 	declare Entry_Side <=> (Page.GetFirstChild("Entry_Side") as CMlEntry);
 
-	// Shared with the plugin
 	declare IsMapGenerated for Page = True;
 	declare PlayMapAfterGen for Page = False;
 	declare Generator_DecoIntensSide for Page = {{{C_DecoChanceSide}}};
@@ -3545,14 +4240,12 @@ main() {
 	declare Integer[] Generator_Summary for Page;
 	declare Integer Generator_SummaryId for Page = 0;
 	Generator_Numbers = [3, 6, 60, 50, 40, 60, 12, 100];
-	Generator_Ticks = [1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0];
+	Generator_Ticks = [1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0];
 
-	// Limits of the numbers, and which other option an option needs
 	declare Integer[] Low = [1, 1, 0, 0, 10, 0, 0, 0];
 	declare Integer[] High = [100, 100, 100, 100, 100, 100, 30, 1000];
-	declare Integer[] Needs = [-1, 0, -1, -1, -1, -1, -1, 6, 6, -1, 9, 9, -1, -1, 13, 16, -1, -1, -1, -1];
+	declare Integer[] Needs = [-1, 0, -1, -1, -1, -1, -1, 6, 6, -1, 9, 9, -1, -1, 13, 17, 5, -1, -1, -1, -1];
 
-	// One line for each preset: lowest and highest numbers, and the chance of each option
 	declare Integer[] PresetFrom = [
 		3, 6, 60, 50, 40, 60, 12, 100,
 		4, 8, 40, 30, 50, 100, 12, 100,
@@ -3572,23 +4265,23 @@ main() {
 		3, 6, 100, 90, 70, 90, 25, 100
 	];
 	declare Integer[] PresetChance = [
-		100, 0, 0, 100, 0, 100, 100, 100, 0, 100, 0, 0, 0, 0, 0, 100, 100, 100, 100, 0,
-		0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 0,
-		100, 0, 100, 100, 0, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 0,
-		100, 0, 0, 100, 0, 0, 0, 0, 0, 100, 100, 100, 100, 0, 0, 0, 100, 100, 100, 0,
-		100, 100, 0, 100, 0, 100, 100, 100, 0, 100, 0, 0, 0, 0, 0, 100, 100, 100, 100, 0,
-		100, 0, 0, 100, 0, 100, 100, 100, 0, 0, 0, 0, 100, 100, 100, 0, 100, 100, 100, 0,
-		60, 25, 30, 100, 30, 100, 100, 70, 50, 60, 50, 50, 40, 40, 50, 60, 85, 80, 80, 0
+		100, 0, 0, 100, 0, 100, 100, 100, 0, 100, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 0,
+		0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 0,
+		100, 0, 100, 100, 0, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 0,
+		100, 0, 0, 100, 0, 0, 0, 0, 0, 100, 100, 100, 100, 0, 0, 0, 0, 100, 100, 100, 0,
+		100, 100, 0, 100, 0, 100, 100, 100, 0, 100, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 0,
+		100, 0, 0, 100, 0, 100, 100, 100, 0, 0, 0, 0, 100, 100, 100, 0, 100, 100, 100, 100, 0,
+		60, 25, 30, 100, 30, 100, 100, 70, 50, 60, 50, 50, 40, 40, 50, 60, 60, 85, 80, 80, 0
 	];
 	declare Text[] PresetInfos = ["A bit of everything", "Long RoadRace, fewer turns, red boosts", "High up and down again, many cliffs", "Slopes, banked bends, walls and gaps", "As many turns as possible", "Underground roads and tubes", "New random settings for every track"];
 
 	declare Integer ShownSummary = Generator_SummaryId;
 	declare Boolean IsAdvancedMode = False;
 	declare Integer TabId = 0;
-	declare Integer PresetId = 0;		// -1 when something was changed by hand
+	declare Integer PresetId = 0;
 	declare Boolean ApplyPreset = True;
 	declare Boolean Generate = False;
-	declare Boolean NoTrackYet = False;	// New scenery was clicked before there was a track
+	declare Boolean NoTrackYet = False;
 	declare Text SideText = "{{{C_DecoChanceSide}}}";
 	log("MapConstructor Canyon menu ready");
 
@@ -3602,17 +4295,17 @@ main() {
 					Audio.PlaySoundEvent(CAudioManager::ELibSound::ShowDialog, 0, 0.);
 					Label_MouseHoverTooltip.Hide();
 				}
-				else if (Event.ControlId == "Label_BtnGeneratePlay") {
+				else if (Event.ControlId == "Label_BtnGeneratePlay" && IsMapGenerated) {
 					PlayMapAfterGen = True;
 					Generator_SameTrack = False;
 					Generate = True;
 				}
-				else if (Event.ControlId == "Label_BtnGenerateOnly") {
+				else if (Event.ControlId == "Label_BtnGenerateOnly" && IsMapGenerated) {
 					PlayMapAfterGen = False;
 					Generator_SameTrack = False;
 					Generate = True;
 				}
-				else if (Event.ControlId == "Label_BtnScenery") {
+				else if (Event.ControlId == "Label_BtnScenery" && IsMapGenerated) {
 					if (Generator_HasTrack) {
 						PlayMapAfterGen = False;
 						Generator_SameTrack = True;
@@ -3647,13 +4340,12 @@ main() {
 						if (Event.ControlId == ("Quad_Use" ^ I) || Event.ControlId == ("Label_Use" ^ I)) {
 							declare Boolean IsOn = Generator_Ticks[I] == 1;
 							if (Need >= 0) {
-								// Ticking this also ticks the option it needs
 								if (Generator_Ticks[Need] == 0) IsOn = False;
 								Generator_Ticks[Need] = 1;
 							}
 							Generator_Ticks[I] = 1;
 							if (IsOn) Generator_Ticks[I] = 0;
-							if (I != 19) PresetId = -1;
+							if (I != 20) PresetId = -1;
 						}
 					}
 				}
@@ -3666,34 +4358,31 @@ main() {
 			}
 		}
 
-		// Surprise me: other settings for each track
 		if (Generate && !Generator_SameTrack && PresetId == 6) ApplyPreset = True;
 
-		// Set everything for the preset. The popup is a matter of taste, so it stays as it is
-		declare Boolean ReadEntries = !ApplyPreset;		// New values can be read from the next round on
+		declare Boolean ReadEntries = !ApplyPreset;
 		if (ApplyPreset) {
 			ApplyPreset = False;
 			foreach (I => Limit in Low) {
 				declare Entry_Preset <=> (Page.GetFirstChild("Entry_" ^ I) as CMlEntry);
 				declare Integer Number = PresetFrom[PresetId * 8 + I];
 				declare Integer Span = PresetTo[PresetId * 8 + I] - Number + 1;
-				if (Generator_Random.count > 20 + I) Number += Generator_Random[20 + I] % Span;
+				if (Generator_Random.count > 21 + I) Number += Generator_Random[21 + I] % Span;
 				Generator_Numbers[I] = Number;
 				Entry_Preset.Value = "" ^ Number;
 			}
 			foreach (I => Need in Needs) {
-				if (I != 19) {
+				if (I != 20) {
 					declare Integer Dice = 50;
 					if (Generator_Random.count > I) Dice = Generator_Random[I] % 100;
 					Generator_Ticks[I] = 0;
-					if (Dice < PresetChance[PresetId * 20 + I]) Generator_Ticks[I] = 1;
+					if (Dice < PresetChance[PresetId * 21 + I]) Generator_Ticks[I] = 1;
 				}
 			}
 			Entry_Side.Value = SideText;
 		}
 
 		if (Frame_GeneratorWindow.Visible) {
-			// Read the numbers, and keep them within their limits
 			if (ReadEntries) {
 				foreach (I => Limit in Low) {
 					declare Entry_Number <=> (Page.GetFirstChild("Entry_" ^ I) as CMlEntry);
@@ -3711,12 +4400,10 @@ main() {
 				Generator_DecoIntensSide = TL::ToReal(Entry_Side.Value);
 			}
 
-			// At least one kind of block is needed
 			declare Integer NbKinds = Generator_Ticks[5] + Generator_Ticks[6] + Generator_Ticks[9] + Generator_Ticks[13] + Generator_Ticks[12];
-			NbKinds += Generator_Ticks[15] * Generator_Ticks[16];
+			NbKinds += Generator_Ticks[15] * Generator_Ticks[17];
 			if (NbKinds == 0) Generator_Ticks[5] = 1;
 
-			// Show what is chosen
 			foreach (I => Need in Needs) {
 				declare Quad_Use <=> (Page.GetFirstChild("Quad_Use" ^ I) as CMlQuad);
 				declare Boolean IsTicked = Generator_Ticks[I] == 1;
@@ -3732,6 +4419,7 @@ main() {
 				if (I == PresetId) Label_PresetInfo.Value = Info;
 			}
 			if (NoTrackYet) Label_PresetInfo.Value = "Make a track first, then New scenery";
+			if (!IsMapGenerated) Label_PresetInfo.Value = "Making the track...";
 			for (I, 0, 5) {
 				declare Quad_Theme <=> (Page.GetFirstChild("Quad_Theme" ^ I) as CMlQuad);
 				Quad_Theme.Visible = (I == Generator_Theme);
@@ -3747,13 +4435,11 @@ main() {
 
 		if (Generate) {
 			Generate = False;
-			Frame_GeneratorWindow.Hide();
-			Audio.PlaySoundEvent(CAudioManager::ELibSound::HideDialog, 0, 0.);
+			if (PlayMapAfterGen) Frame_GeneratorWindow.Hide();
 			IsMapGenerated = False;
 		}
 		Quad_BtnOpenMenu.Visible = (!Frame_GeneratorWindow.Visible && IsMapGenerated);
 
-		// Popup about the finished track
 		if (!IsMapGenerated) Frame_Summary.Hide();
 		else if (Generator_SummaryId != ShownSummary) {
 			ShownSummary = Generator_SummaryId;
@@ -3761,7 +4447,7 @@ main() {
 				declare Label_Number <=> (Page.GetFirstChild("Label_Summary" ^ I) as CMlLabel);
 				if (Label_Number != Null) Label_Number.Value = "" ^ Number;
 			}
-			if (Generator_Ticks[19] == 1) Frame_Summary.Show();
+			if (Generator_Ticks[20] == 1) Frame_Summary.Show();
 		}
 	}
 }
@@ -3922,7 +4608,8 @@ Boolean IsRoadComplete() {
 			if (I < G_Names.count - 1) After = G_Names[I + 1];
 			log("GAP " ^ Name ^ " " ^ G_Coords[I] ^ " is gone, between " ^ Before ^ " and " ^ After);
 			Complete = False;
-			if (G_TerrainMode < 3 && IsOnTerrain(I)) {
+			if (G_BridgeAt.existskey(I)) AddFail(C_BridgeName);
+			else if (G_TerrainMode < 3 && IsOnTerrain(I)) {
 				if (G_TerrainMode == 1) {
 					G_TerrainMode = 2;
 					log("TERRAIN is in the way of the road: from now on it is placed afterwards");
@@ -3943,7 +4630,7 @@ Integer CountCrossings() {
 	declare Boolean Counted = False;
 	foreach (I => Columns in G_DeepHistory) {
 		if (G_Names[I] == C_CaveEntry) Counted = False;
-		else if (!Counted) {
+		else if (!Counted && G_ColumnHistory[I].count == 0) {	// Not a road along a canyon
 			foreach (Column in G_DeepHistory[I]) {
 				if (G_Used.existskey(Column)) Counted = True;
 			}
@@ -3965,7 +4652,7 @@ Boolean HasRoomForDeco(CBlockModel Model, Int3 Cell) {
 	if (Reach <= 1) return True;
 	for (X, Cell.X - Reach + 1, Cell.X + Reach - 1) {
 		for (Z, Cell.Z - Reach + 1, Cell.Z + Reach - 1) {
-			if (G_Used.existskey(<X, 0, Z>)) return False;
+			if (G_Used.existskey(<X, 0, Z>) || G_Lake.existskey(<X, 0, Z>)) return False;
 		}
 	}
 	return True;
@@ -4134,7 +4821,7 @@ Void SetTheme(Integer Theme) {
 // Main
 // ---------------------------------- //
 main() {
-	log("MapConstructor Canyon v60 starts");
+	log("MapConstructor Canyon v66 starts");
 	ManialinkText = GetLayerMapConstructor();
 
 	// Shared with the menu
@@ -4175,6 +4862,7 @@ main() {
 	declare Generator_UseCaves = False;
 	declare Generator_UseTerrain = True;
 	declare Generator_UseHillRoad = True;
+	declare Generator_UseCliffRoad = True;
 	declare Generator_UseArena = True;
 
 	G_MapSize = C_Dimensions[Map.CollectionName][Map.DecorationName];
@@ -4293,7 +4981,7 @@ main() {
 				Generator_TerrainAreas = Generator_Numbers[6];
 				Generator_ExtraDecoAmount = Generator_Numbers[7];
 			}
-			if (Generator_Ticks.count == 20) {
+			if (Generator_Ticks.count == 21) {
 				Generator_UseMoreTurns = Generator_Ticks[0] == 1;
 				Generator_UseMaxTurns = Generator_Ticks[1] == 1;
 				Generator_UseUpDown = Generator_Ticks[2] == 1;
@@ -4310,9 +4998,10 @@ main() {
 				Generator_UseCaves = Generator_Ticks[13] == 1;
 				Generator_UseWideCaves = Generator_Ticks[14] == 1;
 				Generator_UseHillRoad = Generator_Ticks[15] == 1;
-				Generator_UseTerrain = Generator_Ticks[16] == 1;
-				Generator_UsePipelines = Generator_Ticks[17] == 1;
-				Generator_UseScreens = Generator_Ticks[18] == 1;
+				Generator_UseCliffRoad = Generator_Ticks[16] == 1;
+				Generator_UseTerrain = Generator_Ticks[17] == 1;
+				Generator_UsePipelines = Generator_Ticks[18] == 1;
+				Generator_UseScreens = Generator_Ticks[19] == 1;
 			}
 			Generator_Random.clear();
 			for (I, 1, 40) Generator_Random.add(ML::Rand(0, 9999));
@@ -4323,6 +5012,8 @@ main() {
 			G_UseMain = Generator_UseMain;
 			G_UseRace = Generator_UseRace;
 			G_TiltOn = Generator_UseTilt && Generator_UseRace;	// Tilted parts are inside RoadRace sections
+			G_CliffRoadOn = Generator_UseCliffRoad && Generator_UseMain;	// Makes its own canyon
+			G_BridgesOn = Generator_UseTerrain && Generator_UseRace;	// Needs its own canyon or hill
 			G_HillRoadOn = Generator_UseHillRoad && Generator_UseTerrain;	// This road makes its own hills
 			G_CavesOn = Generator_UseCaves;
 			G_TubeOn = Generator_UseTubes;
@@ -4352,6 +5043,8 @@ main() {
 						G_TubeOn = False;
 						G_TiltOn = False;
 						G_HillRoadOn = False;
+						G_CliffRoadOn = False;
+						G_BridgesOn = False;
 					}
 
 					if (G_KeepTrack) {
@@ -4410,7 +5103,8 @@ main() {
 								else if (I > 0 && !G_ShapeNames.exists(Name)) {
 									if (G_ShapeNames.exists(G_Names[I - 1])) Culprit = G_Names[I - 1];
 								}
-								if (G_TerrainMode == 1 && (IsOnTerrain(I) || IsOnTerrain(I - 1))) {
+								if (G_BridgeAt.existskey(I)) AddFail(C_BridgeName);
+								else if (G_TerrainMode == 1 && (IsOnTerrain(I) || IsOnTerrain(I - 1))) {
 									G_TerrainMode = 2;
 									log("TERRAIN is in the way of the road: from now on it is placed afterwards");
 								} else AddFail(Culprit);
@@ -4449,6 +5143,11 @@ main() {
 						if (IsOnTerrain(I)) NbOnHill += 1;
 					}
 					log("TERRAIN placed " ^ NbHillsPlaced ^ " of " ^ G_AreaNames.count ^ " hills and cliffs, mode " ^ G_TerrainMode ^ ", road blocks on them " ^ NbOnHill);
+					declare Integer NbLakes = 0;
+					foreach (Name in G_AreaNames) {
+						if (Name == C_Lake || Name == C_DeepLake) NbLakes += 1;
+					}
+					log("VARIETY " ^ G_BridgeNames.count ^ " crossings with bridges " ^ G_BridgeNames ^ ", " ^ NbLakes ^ " lakes, " ^ CountCliffRoads() ^ " cliff roads, " ^ G_NbRamps ^ " ramps in the road");
 					log("TRACK start " ^ G_Names[0] ^ " " ^ G_Coords[0] ^ ", finish " ^ G_Names[G_Names.count - 1] ^ " " ^ G_Coords[G_Coords.count - 1]);
 
 					// ---------------------------------- //
@@ -4486,17 +5185,18 @@ main() {
 					NbBorders = 0;
 					NbWalls = 0;
 					PlanArenaEdges(Generator_UseBorder && Generator_UseArena, Generator_UseWallRide && Generator_UseArena);
-					declare Integer BrokenEdge = 0;	// Nothing on top of a piece that does not fit
+					declare Boolean[Integer] BrokenEdges;	// Nothing on top of a piece that does not fit
+					BrokenEdges.clear();
 					declare Boolean GapWallsFit = True;
 					foreach (I => Name in G_EdgeNames) {
-						if (G_EdgeGroups[I] != BrokenEdge && NamedBlocks.existskey(Name)) {
+						if (!BrokenEdges.existskey(G_EdgeGroups[I]) && NamedBlocks.existskey(Name)) {
 							declare Boolean Placed = PlaceBlock_NoDestruction(NamedBlocks[Name], G_EdgeCoords[I], ToDirection(G_EdgeDirs[I]));
 							if (!Placed) {
-								BrokenEdge = G_EdgeGroups[I];
+								BrokenEdges[G_EdgeGroups[I]] = True;
 								if (I < G_NbGapEdges) GapWallsFit = False;
 								log("SCENERY refused " ^ Name ^ " " ^ G_EdgeCoords[I] ^ " " ^ ToDirection(G_EdgeDirs[I]));
 							} else if (C_ArenaBorders.exists(Name)) NbBorders += 1;
-							else if (C_WallRide.exists(Name) && Name != C_ArenaPlainBlock) NbWalls += 1;
+							else if (Name == C_ArenaLoopWall || (C_WallRide.exists(Name) && Name != C_ArenaPlainBlock)) NbWalls += 1;
 							yield;
 						}
 					}
