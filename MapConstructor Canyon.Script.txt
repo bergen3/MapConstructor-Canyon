@@ -3982,6 +3982,7 @@ Text GetLayerMapConstructor() {
 <stylesheet>
 	<style class="lblName" posn="-32.5" valign="center2" textsize="2" scale=".9" textcolor="000"/>
 	<style class="entryValue" posn="27.5" sizen="10 4" halign="right" valign="center2" textsize="2" textemboss="1" textcolor="FFF"/>
+	<style class="sum" valign="center2" textsize="2" textcolor="000"/>
 </stylesheet>
 
 <quad posn="-154 72" sizen="12 12" halign="center" valign="center" ScriptEvents="1" style="UIConstructionBullet_Buttons" substyle="NewRandomBullet" id="Quad_BtnOpenMenu"/>
@@ -3989,8 +3990,14 @@ Text GetLayerMapConstructor() {
 
 <frame id="Frame_GeneratorWindow" posn="0 0 14" hidden="1">
 <frame posn="-124 78 1">
-<quad posn="0 0" halign="center" sizen="74 13" style="Bgs1InRace" substyle="BgTitle3_4"/>
-<label posn="0 -6.5 1" halign="center" valign="center2" style="TextTitle3" text="Canyon Track Generator"/>
+<quad posn="0 1.5" halign="center" sizen="77 1" bgcolor="142F"/>
+<quad posn="0 -58" halign="center" sizen="77 1" bgcolor="142F"/>
+<quad posn="-38 1.5" halign="center" sizen="1 60" bgcolor="142F"/>
+<quad posn="38 1.5" halign="center" sizen="1 60" bgcolor="142F"/>
+<quad posn="0 0" halign="center" sizen="74 13" style="Bgs1InRace" substyle="BgTitle3_4" ScriptEvents="1" id="Quad_Title"/>
+<label posn="-2 -6.5 1" scale=".9" halign="center" valign="center2" style="TextTitle3" text="Canyon Track Generator"/>
+<quad posn="33 -6.5 2" sizen="5 5" halign="center" valign="center" bgcolor="A00F" id="Quad_CloseWindow" ScriptEvents="1"/>
+<label posn="33 -6.5 3" sizen="5 5" halign="center" valign="center2" textsize="2" textcolor="FFF" text="$oX" id="Label_CloseWindow" ScriptEvents="1"/>
 
 <!-- Presets and generate buttons -->
 <frame posn="0 -12">
@@ -4019,7 +4026,10 @@ Text GetLayerMapConstructor() {
 </frame>
 
 <!-- Advanced mode -->
-<frame id="Frame_Advanced" posn="0 -58" hidden="1">
+<frame id="Frame_Advanced" posn="0 -59" hidden="1">
+<quad posn="0 -51" halign="center" sizen="77 1" bgcolor="142F"/>
+<quad posn="-38 1" halign="center" sizen="1 53" bgcolor="142F"/>
+<quad posn="38 1" halign="center" sizen="1 53" bgcolor="142F"/>
 <quad halign="center" sizen="70 50" style="Bgs1" substyle="BgTitlePage"/>
 <quad posn="-22 -6 1" sizen="22 5.6" halign="center" valign="center" bgcolor="3B3F" id="Quad_Tab0" hidden="1"/>
 <label posn="-22 -6 2" halign="center" valign="center2" scale=".75" style="CardButtonSmallS" text="Track" ScriptEvents="1" id="Label_Tab0"/>
@@ -4156,59 +4166,59 @@ Text GetLayerMapConstructor() {
 	<quad posn="56 -6 1" sizen="6 6" halign="center" valign="center" bgcolor="A00F" id="Quad_CloseSummary" ScriptEvents="1"/>
 	<label posn="56 -6 2" sizen="6 6" halign="center" valign="center2" textsize="3" textcolor="FFF" text="$oX" id="Label_CloseSummary" ScriptEvents="1"/>
 	<quad posn="0 -14 1" halign="center" sizen=".3 69" bgcolor="0006"/>
-	<label posn="-56 -16 1" valign="center2" textsize="2" textcolor="000" text="$oTrack"/>
-	<label posn="-56 -22 1" valign="center2" textsize="2" textcolor="000" text="Blocks"/>
-	<label posn="-4 -22 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary0"/>
-	<label posn="-56 -26.5 1" valign="center2" textsize="2" textcolor="000" text="Turns"/>
-	<label posn="-4 -26.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary1"/>
-	<label posn="-56 -31 1" valign="center2" textsize="2" textcolor="000" text="Slopes"/>
-	<label posn="-4 -31 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary2"/>
-	<label posn="-56 -35.5 1" valign="center2" textsize="2" textcolor="000" text="RoadRace blocks"/>
-	<label posn="-4 -35.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary3"/>
-	<label posn="-56 -40 1" valign="center2" textsize="2" textcolor="000" text="RoadRace sections"/>
-	<label posn="-4 -40 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary4"/>
-	<label posn="-56 -44.5 1" valign="center2" textsize="2" textcolor="000" text="Tilted parts"/>
-	<label posn="-4 -44.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary5"/>
-	<label posn="-56 -49 1" valign="center2" textsize="2" textcolor="000" text="Arena sections"/>
-	<label posn="-4 -49 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary6"/>
-	<label posn="-56 -53.5 1" valign="center2" textsize="2" textcolor="000" text="Tubes"/>
-	<label posn="-4 -53.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary7"/>
-	<label posn="-56 -58 1" valign="center2" textsize="2" textcolor="000" text="Hill roads"/>
-	<label posn="-4 -58 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary8"/>
-	<label posn="-56 -62.5 1" valign="center2" textsize="2" textcolor="000" text="Caves"/>
-	<label posn="-4 -62.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary9"/>
-	<label posn="-56 -67 1" valign="center2" textsize="2" textcolor="000" text="Caves with a wide part"/>
-	<label posn="-4 -67 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary10"/>
-	<label posn="-56 -71.5 1" valign="center2" textsize="2" textcolor="000" text="Crossings"/>
-	<label posn="-4 -71.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary11"/>
-	<label posn="-56 -76 1" valign="center2" textsize="2" textcolor="000" text="Signs left out"/>
-	<label posn="-4 -76 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary12"/>
-	<label posn="-56 -80.5 1" valign="center2" textsize="2" textcolor="000" text="Tries"/>
-	<label posn="-4 -80.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary13"/>
-	<label posn="4 -16 1" valign="center2" textsize="2" textcolor="000" text="$oTerrain"/>
-	<label posn="4 -22 1" valign="center2" textsize="2" textcolor="000" text="Hills and cliffs planned"/>
-	<label posn="56 -22 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary14"/>
-	<label posn="4 -26.5 1" valign="center2" textsize="2" textcolor="000" text="Hills and cliffs placed"/>
-	<label posn="56 -26.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary15"/>
-	<label posn="4 -31 1" valign="center2" textsize="2" textcolor="000" text="Road blocks on them"/>
-	<label posn="56 -31 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary16"/>
-	<label posn="4 -35.5 1" valign="center2" textsize="2" textcolor="000" text="Mode"/>
-	<label posn="56 -35.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary17"/>
-	<label posn="4 -44 1" valign="center2" textsize="2" textcolor="000" text="$oScenery"/>
-	<label posn="4 -50 1" valign="center2" textsize="2" textcolor="000" text="Screens planned"/>
-	<label posn="56 -50 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary18"/>
-	<label posn="4 -54.5 1" valign="center2" textsize="2" textcolor="000" text="Screens placed"/>
-	<label posn="56 -54.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary19"/>
-	<label posn="4 -59 1" valign="center2" textsize="2" textcolor="000" text="Pipelines"/>
-	<label posn="56 -59 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary20"/>
-	<label posn="4 -63.5 1" valign="center2" textsize="2" textcolor="000" text="Pipeline pieces planned"/>
-	<label posn="56 -63.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary21"/>
-	<label posn="4 -68 1" valign="center2" textsize="2" textcolor="000" text="Pipeline pieces placed"/>
-	<label posn="56 -68 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary22"/>
-	<label posn="4 -72.5 1" valign="center2" textsize="2" textcolor="000" text="Arena borders"/>
-	<label posn="56 -72.5 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary23"/>
-	<label posn="4 -77 1" valign="center2" textsize="2" textcolor="000" text="Wall ride pieces"/>
-	<label posn="56 -77 1" halign="right" valign="center2" textsize="2" textcolor="000" text="0" id="Label_Summary24"/>
+	<label posn="-56 -16 1" class="sum" text="$oTrack"/>
+	<label posn="-56 -22 1" class="sum" text="Blocks"/>
+	<label posn="-4 -22 1" halign="right" class="sum" text="0" id="Label_Summary0"/>
+	<label posn="-56 -26.5 1" class="sum" text="Turns"/>
+	<label posn="-4 -26.5 1" halign="right" class="sum" text="0" id="Label_Summary1"/>
+	<label posn="-56 -31 1" class="sum" text="Slopes"/>
+	<label posn="-4 -31 1" halign="right" class="sum" text="0" id="Label_Summary2"/>
+	<label posn="-56 -35.5 1" class="sum" text="RoadRace blocks"/>
+	<label posn="-4 -35.5 1" halign="right" class="sum" text="0" id="Label_Summary3"/>
+	<label posn="-56 -40 1" class="sum" text="RoadRace sections"/>
+	<label posn="-4 -40 1" halign="right" class="sum" text="0" id="Label_Summary4"/>
+	<label posn="-56 -44.5 1" class="sum" text="Tilted parts"/>
+	<label posn="-4 -44.5 1" halign="right" class="sum" text="0" id="Label_Summary5"/>
+	<label posn="-56 -49 1" class="sum" text="Arena sections"/>
+	<label posn="-4 -49 1" halign="right" class="sum" text="0" id="Label_Summary6"/>
+	<label posn="-56 -53.5 1" class="sum" text="Tubes"/>
+	<label posn="-4 -53.5 1" halign="right" class="sum" text="0" id="Label_Summary7"/>
+	<label posn="-56 -58 1" class="sum" text="Hill roads"/>
+	<label posn="-4 -58 1" halign="right" class="sum" text="0" id="Label_Summary8"/>
+	<label posn="-56 -62.5 1" class="sum" text="Caves"/>
+	<label posn="-4 -62.5 1" halign="right" class="sum" text="0" id="Label_Summary9"/>
+	<label posn="-56 -67 1" class="sum" text="Caves with a wide part"/>
+	<label posn="-4 -67 1" halign="right" class="sum" text="0" id="Label_Summary10"/>
+	<label posn="-56 -71.5 1" class="sum" text="Crossings"/>
+	<label posn="-4 -71.5 1" halign="right" class="sum" text="0" id="Label_Summary11"/>
+	<label posn="-56 -76 1" class="sum" text="Signs left out"/>
+	<label posn="-4 -76 1" halign="right" class="sum" text="0" id="Label_Summary12"/>
+	<label posn="-56 -80.5 1" class="sum" text="Tries"/>
+	<label posn="-4 -80.5 1" halign="right" class="sum" text="0" id="Label_Summary13"/>
+	<label posn="4 -16 1" class="sum" text="$oTerrain"/>
+	<label posn="4 -22 1" class="sum" text="Hills and cliffs planned"/>
+	<label posn="56 -22 1" halign="right" class="sum" text="0" id="Label_Summary14"/>
+	<label posn="4 -26.5 1" class="sum" text="Hills and cliffs placed"/>
+	<label posn="56 -26.5 1" halign="right" class="sum" text="0" id="Label_Summary15"/>
+	<label posn="4 -31 1" class="sum" text="Road blocks on them"/>
+	<label posn="56 -31 1" halign="right" class="sum" text="0" id="Label_Summary16"/>
+	<label posn="4 -35.5 1" class="sum" text="Mode"/>
+	<label posn="56 -35.5 1" halign="right" class="sum" text="0" id="Label_Summary17"/>
+	<label posn="4 -44 1" class="sum" text="$oScenery"/>
+	<label posn="4 -50 1" class="sum" text="Screens planned"/>
+	<label posn="56 -50 1" halign="right" class="sum" text="0" id="Label_Summary18"/>
+	<label posn="4 -54.5 1" class="sum" text="Screens placed"/>
+	<label posn="56 -54.5 1" halign="right" class="sum" text="0" id="Label_Summary19"/>
+	<label posn="4 -59 1" class="sum" text="Pipelines"/>
+	<label posn="56 -59 1" halign="right" class="sum" text="0" id="Label_Summary20"/>
+	<label posn="4 -63.5 1" class="sum" text="Pipeline pieces planned"/>
+	<label posn="56 -63.5 1" halign="right" class="sum" text="0" id="Label_Summary21"/>
+	<label posn="4 -68 1" class="sum" text="Pipeline pieces placed"/>
+	<label posn="56 -68 1" halign="right" class="sum" text="0" id="Label_Summary22"/>
+	<label posn="4 -72.5 1" class="sum" text="Arena borders"/>
+	<label posn="56 -72.5 1" halign="right" class="sum" text="0" id="Label_Summary23"/>
+	<label posn="4 -77 1" class="sum" text="Wall ride pieces"/>
+	<label posn="56 -77 1" halign="right" class="sum" text="0" id="Label_Summary24"/>
 </frame>
 
 <script><!--
@@ -4282,6 +4292,11 @@ main() {
 	declare Boolean ApplyPreset = True;
 	declare Boolean Generate = False;
 	declare Boolean NoTrackYet = False;
+	declare Boolean IsOverTitle = False;
+	declare Boolean WasDown = False;
+	declare Boolean IsMoving = False;
+	declare Real GrabX = 0.;
+	declare Real GrabY = 0.;
 	declare Text SideText = "{{{C_DecoChanceSide}}}";
 	log("MapConstructor Canyon menu ready");
 
@@ -4316,8 +4331,9 @@ main() {
 				else if (Event.ControlId == "Label_BtnAdvanced") {
 					IsAdvancedMode = !IsAdvancedMode;
 				}
-				else if (Event.ControlId == "Label_BtnCancel") {
+				else if (Event.ControlId == "Label_BtnCancel" || Event.ControlId == "Quad_CloseWindow" || Event.ControlId == "Label_CloseWindow") {
 					Frame_GeneratorWindow.Hide();
+					Frame_Summary.Hide();
 					Audio.PlaySoundEvent(CAudioManager::ELibSound::HideDialog, 0, 0.);
 				}
 				else if (Event.ControlId == "Quad_CloseSummary" || Event.ControlId == "Label_CloseSummary") {
@@ -4352,10 +4368,29 @@ main() {
 			}
 			else if (Event.Type == CMlEvent::Type::MouseOver) {
 				if (Event.ControlId == "Quad_BtnOpenMenu") Label_MouseHoverTooltip.Show();
+				if (Event.ControlId == "Quad_Title") IsOverTitle = True;
 			}
 			else if (Event.Type == CMlEvent::Type::MouseOut) {
 				if (Event.ControlId == "Quad_BtnOpenMenu") Label_MouseHoverTooltip.Hide();
+				if (Event.ControlId == "Quad_Title") IsOverTitle = False;
 			}
+		}
+
+		if (MouseLeftButton && !WasDown && IsOverTitle && Frame_GeneratorWindow.Visible) {
+			IsMoving = True;
+			GrabX = Frame_GeneratorWindow.RelativePosition_V3.X - MouseX;
+			GrabY = Frame_GeneratorWindow.RelativePosition_V3.Y - MouseY;
+		}
+		WasDown = MouseLeftButton;
+		if (!MouseLeftButton || !Frame_GeneratorWindow.Visible) IsMoving = False;
+		if (IsMoving) {
+			declare Real NewX = GrabX + MouseX;
+			declare Real NewY = GrabY + MouseY;
+			if (NewX < 0.) NewX = 0.;
+			if (NewX > 245.) NewX = 245.;
+			if (NewY < -150.) NewY = -150.;
+			if (NewY > 10.) NewY = 10.;
+			Frame_GeneratorWindow.RelativePosition_V3 = <NewX, NewY>;
 		}
 
 		if (Generate && !Generator_SameTrack && PresetId == 6) ApplyPreset = True;
@@ -4821,7 +4856,7 @@ Void SetTheme(Integer Theme) {
 // Main
 // ---------------------------------- //
 main() {
-	log("MapConstructor Canyon v66 starts");
+	log("MapConstructor Canyon v68 starts");
 	ManialinkText = GetLayerMapConstructor();
 
 	// Shared with the menu

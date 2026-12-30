@@ -1,12 +1,12 @@
 # MapConstructor Canyon Notes
 
-**Version 66**
+**Version 68**
 
 For the random track generator for Maniaplanet Canyon. Last updated 2026-12-30.
 
-**Script:** `MapConstructor Canyon.Script.txt`, version 66. Called `MapConstructor_FreeRoam.Script.txt` up to version 36.
+**Script:** `MapConstructor Canyon.Script.txt`, version 68. Called `MapConstructor_FreeRoam.Script.txt` up to version 36.
 **Credits:** new version by Bergen3 using Claude (28 December 2026), based on Map Constructor by domino54 (2015-07-12).
-**Saved in the project:** the script there is version 56, the last one confirmed in the game. Version 66 is saved there when it is confirmed too.
+**Saved in the project:** the script there is version 56, the last one confirmed in the game. Version 68 is saved there when it is confirmed too.
 **Older script:** `claude/MapConstructor_RaceFix.Script.txt` only drives in one direction. Not needed anymore.
 
 Most of this was read from the game itself with small report plugins, or seen in test tracks. Where something is not confirmed, it says so.
@@ -37,7 +37,9 @@ The script starts with these lines. Keep them in new versions:
 | 63 | Cliff12Road, and loop walls that curl over at the top | Cliff12Road worked in CliffTest |
 | 64 | The window stays open after Generate only and New scenery. Openings beside wall rides are 1 to 3 blocks, and 1 to 4 beside the new loop walls | Not tested yet |
 | 65 | Openings beside loop walls are 1 to 3 blocks too | Not tested yet |
-| 66 | Cliff road is an option on the Blocks tab, on by default | Not tested yet |
+| 66 | Cliff road is an option on the Blocks tab, on by default | The menu opens |
+| 67 | The window has a frame, and moves when you drag its title | Not tested yet |
+| 68 | A red X in the title closes the window, and the popup. Only the icon stays | Not tested yet |
 
 ### Versions 62 and 63 in short
 
@@ -63,6 +65,8 @@ The menu has seven presets, and Advanced mode has three tabs: Track, Blocks and 
 | Twisty | Turns 100 %, hills 20 %. Max turns on |
 | Caves | 50 blocks, RoadRace share 20 %. Caves, Wide caves and Tubes on. Arena and RoadHill2 off |
 | Surprise me | Random settings, new ones for every track |
+
+**Moving the window (v67):** hold the left mouse button on the green title and drag. The title always stays on the screen. The place is remembered until the plugin starts again.
 
 Presets leave the popup and the scenery theme alone. When something is changed by hand, the menu shows "Your own settings".
 
@@ -379,6 +383,6 @@ These were only simulated, or placed on the map without a report on how they loo
 ## Practical
 
 - **The menu page must stay short.** In v51 it was 43,000 characters and the menu did not open, only the icon showed. v50 had 31,000. It is probably a limit in the game. Now it is about 30,000 or less, so use lists and loops for new options.
-- The game may keep running an old copy of a plugin. Restart Maniaplanet after replacing a file, and check the version line in the log: `MapConstructor Canyon v66 starts`.
+- The game may keep running an old copy of a plugin. Restart Maniaplanet after replacing a file, and check the version line in the log: `MapConstructor Canyon v68 starts`.
 - The log cannot be copied. Report plugins (ArenaReport, BlockReport, HillRoadTest, TiltReport, DecoReport, TubeReport, SlopeReport, RoadGapTest, VarietyReport, VarietyTest, CliffTest) show their text in a box where Ctrl+A and Ctrl+C work.
 - In BlockReport, change the words in `C_Words` to list other blocks.
