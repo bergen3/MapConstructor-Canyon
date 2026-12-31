@@ -7,7 +7,7 @@ New version by Bergen3 using Claude (2026-12-28).
 
 ----- WORK IN PROGRESS ---
 
------ WEEKLY UPDATES -----
+
 
 ## Install
 
